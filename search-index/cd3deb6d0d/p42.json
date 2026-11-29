@@ -1,0 +1,1 @@
+["PraisonAIBio uses a dual persistence model aligned with the PraisonAI backbone.","Python agents:","repro_export writes manifests and bundles under: ~/.praisonai/biomodels-runs/{run_id}/ Set a run id:","When BIOMODELS_RUN_ID is set, hooks write structured events via trace/jsonl_sink.py. See Workflows and presets in praisonai_bio/config/presets.py."]
