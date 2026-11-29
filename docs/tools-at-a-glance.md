@@ -56,7 +56,7 @@ What each tool does — no code required to understand.
 | **simulation** | Running models (BASICO) |
 | **reporting** | Compare models and simulations |
 | **repro** | Reproducibility bundles |
-| **sysbio-full** | All 21 tools |
+| **sysbio-full** | All 28 tools |
 | **sysbio-orchestrator** | Multi-step discovery agent |
 | **sysbio-safe** | Read-only, no writes or simulation |
 | **genomics-bridge** | v2 stub — register ClawBio tools at runtime |

@@ -18,8 +18,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "praisonaiagents>=1.6.0",
-    "httpx>=0.27.0",
+    "praisonaiagents>=1.8.0",
+    "httpx>=0.28.0",
     "pandas>=2.0",
 ]
 
@@ -30,12 +30,13 @@ Repository = "https://github.com/MervinPraison/PraisonAIBio"
 Changelog = "https://github.com/MervinPraison/PraisonAIBio/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-simulation = ["copasi-basico>=0.78"]
-plot = ["matplotlib>=3.7"]
+simulation = ["copasi-basico>=0.90"]
+plot = ["matplotlib>=3.8"]
 rag = ["pypdf>=4.0"]
-all = ["praisonai-bio[simulation,plot,rag]"]
-dev = ["pytest>=8.0", "pytest-mock>=3.10", "pyyaml>=6.0"]
-docs = ["mkdocs>=1.6.0", "mkdocs-material>=9.5.0", "pymdown-extensions>=10.7"]
+ui = ["aiui>=0.3.188"]
+all = ["praisonai-bio[simulation,plot,rag,ui]"]
+dev = ["pytest>=8.0", "pytest-mock>=3.10", "pyyaml>=6.0", "ruff>=0.14.0"]
+docs = ["aiui>=0.3.188"]
 
 [project.entry-points."praisonaiagents.tools"]
 search_models = "praisonai_bio.tools.search_models:search_models"
@@ -70,10 +71,15 @@ get_reaction_graph = "praisonai_bio.tools.get_reaction_graph:get_reaction_graph"
 [project.scripts]
 praisonai-bio = "praisonai_bio.cli.main:main"
 praisonai-bio-mcp = "praisonai_bio.mcp.server:launch_sysbio_mcp"
+aibio = "praisonai_bio.cli.main:main"
+aibio-mcp = "praisonai_bio.mcp.server:launch_sysbio_mcp"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["praisonai_bio*"]
+
+[tool.setuptools.package-data]
+praisonai_bio = ["policy/packs/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

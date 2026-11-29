@@ -1,19 +1,21 @@
+---
+title: AI Agent Examples
+nav_title: Agent Examples
+description: Multi-tool PraisonAI agent scripts for BioModels discovery, summarisation, simulation, perturbation comparison, and reproducible export.
+---
+
 # Agent examples
 
-:material-robot: **AI agent** · Uses `gpt-4o-mini` · Needs `OPENAI_API_KEY`
+**AI agent** · Uses `gpt-4o-mini` · Needs `OPENAI_API_KEY`.
 
-PraisonAI agents call BioModels tools on your behalf.
-
----
+PraisonAI agents call BioModels tools on your behalf and return plain-English summaries.
 
 ## Setup
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install "praisonai-bio[simulation]"
 export OPENAI_API_KEY=sk-...
 ```
-
----
 
 ## Examples
 
@@ -27,8 +29,9 @@ export OPENAI_API_KEY=sk-...
 | 06 | Full repro export | [06 — Full repro](06-full-repro-study.md) |
 | 07 | Presets + skills | [07 — Agent configs](07-agent-with-configs.md) |
 
-!!! note "Output varies"
-    LLM text differs each run. Saved output on each page is a real capture.
+<Note title="Each doc page">
+Full **Python source** plus **tested output** — read the code, then compare with the captured live run. LLM wording varies slightly across runs.
+</Note>
 
 ---
 

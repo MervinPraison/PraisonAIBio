@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from typing import Callable
 
 ROUTES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"BIOMD\d+", re.I), "load_biomodel"),

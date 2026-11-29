@@ -42,8 +42,9 @@ python scripts/generate_catalog.py
 
 ```bash
 pip install -r docs/requirements.txt
-mkdocs serve    # http://127.0.0.1:8000
-mkdocs build    # output in site/
+aiui validate --strict           # Validate aiui.yaml and docs markdown
+aiui dev                         # Live preview at http://127.0.0.1:8000
+aiui build --output site --minify  # Build static PraisonAIUI docs in site/
 ```
 
 ---

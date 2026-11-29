@@ -1,86 +1,78 @@
-# For researchers
-
-**Start here:** [Interactive guide](interactive-guide.md) — pick your path, self-checks, and troubleshooting (click to expand).
-
-PraisonAIBio helps you **find**, **check**, and **simulate** models from [BioModels.org](https://www.biomodels.org) — without browsing thousands of entries by hand.
-
+---
+title: For Researchers
+nav_title: For Researchers
+description: Plain-language guide for biologists and lab scientists explaining how PraisonAIBio accelerates BioModels discovery, assumption review, simulation, and reproducible reporting.
 ---
 
-## The problem it solves
+# For Researchers
 
-| Manual work | With PraisonAIBio |
-|-------------|-------------------|
-| Weeks browsing BioModels | Minutes: search + ranked shortlist |
-| Reading papers for assumptions | Agent summary + trust score |
-| Setting up COPASI by hand | Optional one-command simulation |
+PraisonAIBio helps biologists and computational modellers **find**, **verify**, **simulate**, and **archive** curated mechanistic models from [BioModels.org](https://www.biomodels.org) — without spending days browsing XML files or wiring COPASI manually.
 
----
+## What changes in your day-to-day workflow
 
-## Two ways to work
+| Traditional manual workflow | With PraisonAIBio |
+|-----------------------------|-------------------|
+| Browsing hundreds of BioModels pages by hand | Ranked, curated shortlist in seconds via **Explorer** or `search_models` |
+| Reading papers & raw SBML XML to check quality | Instant **Trust Scorecard** (0–100, Grade A–D) + species/reaction tables + Mermaid map |
+| Manually configuring COPASI for each perturbation | One-click **Simulate & Perturb** charts or `simulate_perturbation` + `parameter_scan` |
+| Manually zipping files for supplementary material | Auditable **Repro Bundle** with SBML, COMBINE archive, `commands.sh`, and SHA-256 checksums |
 
-### A — Direct tools (small examples)
+## Three ways to work (pick what feels comfortable)
 
-You run a short script. No chat.
+<CardGroup cols={3}>
+<Card title="1. Interactive Web Studio" icon="sparkles" href="interactive-ui.md">
+Zero coding. Search models, view trust scores, plot simulations, and export bundles in your browser (`aiui run apps/bio_studio/app.py`).
+</Card>
+<Card title="2. Direct Python Scripts" icon="code" href="examples/small/index.md">
+Short 2–5 line scripts for repeatable lookups, validation, and batch simulations. No AI API key needed.
+</Card>
+<Card title="3. AI Agents & Workflows" icon="bot" href="concepts/workflows.md">
+Ask open-ended questions in plain English or run multi-step YAML pipelines with human approval checkpoints.
+</Card>
+</CardGroup>
 
-→ Best for: quick lookup, one model ID, validation.
-
-→ Folder: `examples/small/`
-
-### B — AI agent (big examples)
-
-You ask in English. The agent picks tools.
-
-→ Best for: open questions, comparing models, reports.
-
-→ Folder: `examples/big/`
-
----
-
-## Typical study flow
+## Typical research study flow
 
 ```mermaid
-graph TD
-    A[Research question] --> B[Search BioModels]
-    B --> C[Rank & trust score]
-    C --> D[Assumption review]
-    D --> E{Happy?}
-    E -->|Yes| F[Simulate]
+flowchart TD
+    A["Research question"] --> B["Search BioModels (curated)"]
+    B --> C["Rank & Trust Scorecard (Grade A–D)"]
+    C --> D["SBML structure & assumption review"]
+    D --> E{"Assumptions valid?"}
+    E -->|Yes| F["Simulate baseline & perturbations"]
     E -->|No| B
-    F --> G[Compare & report]
+    F --> G["Compare RMSE / AUC & Export Repro Bundle"]
 ```
 
-YAML workflows in `workflows/discovery/` automate this team.
+## Ready-to-run research pipelines
+
+YAML workflows in `workflows/discovery/` and `workflows/cookbooks/` automate the study flow above:
 
 | Workflow file | What it does |
 |---------------|--------------|
-| `biomodels_discovery_pipeline.yaml` | Question → shortlist |
-| `biomodels_assumption_review.yaml` | Check assumptions (human approval step) |
-| `biomodels_baseline_simulation.yaml` | Run baseline simulation |
-| `biomodels_full_research_workflow.yaml` | All phases together |
-| `cookbooks/full_platform_pipeline.yaml` | Eight-step end-to-end demo |
+| `workflows/discovery/biomodels_discovery_pipeline.yaml` | Research question → curated, ranked shortlist |
+| `workflows/discovery/biomodels_assumption_review.yaml` | Structural & assumption check with a human approval pause |
+| `workflows/discovery/biomodels_baseline_simulation.yaml` | Run baseline ODE simulation via BASICO |
+| `workflows/discovery/biomodels_full_research_workflow.yaml` | All discovery, review, and simulation phases together |
+| `workflows/cookbooks/full_platform_pipeline.yaml` | Eight-step end-to-end study with repro bundle export |
 
-Run any workflow:
+Run any pipeline from your terminal:
 
 ```bash
 praisonai workflow run workflows/discovery/biomodels_discovery_pipeline.yaml
 ```
 
----
+<Tip title="Try the glycolysis benchmark first">
+Start with **BIOMD0000000206** (*Wolf 2000 — Yeast Glycolytic Oscillations*). It is manually curated, fast to simulate, and lets you test every feature in under 2 minutes.
+</Tip>
 
-## Demo model to try
+## Quick guide: which entry point should I pick?
 
-**BIOMD0000000206** — yeast glycolysis (Teusink et al.)
+| If you… | Start here |
+|---------|------------|
+| Prefer a browser UI with no coding | `aiui run apps/bio_studio/app.py` ([Interactive Studio](interactive-ui.md)) |
+| Already have a BioModels ID | `python examples/small/02_model_info.py` |
+| Only have a pathway or disease name | `python examples/big/01_find_models.py` |
+| Want an automated end-to-end study | `praisonai workflow run workflows/cookbooks/glycolysis_demo.yaml` |
 
-Used in cookbooks, examples, and benchmarks.
-
----
-
-## Need help choosing?
-
-| If you… | Use |
-|---------|-----|
-| Know the model ID | `examples/small/02_model_info.py` |
-| Have a pathway name only | `examples/big/01_find_models.py` |
-| Want a full pipeline | `workflows/cookbooks/glycolysis_demo.yaml` |
-
-See [Tools at a glance](tools-at-a-glance.md) and [Tools reference](tools-reference.md) for the full tool list and parameters.
+Continue to [Tools at a Glance](tools-at-a-glance.md) or [Interactive Guide](interactive-guide.md).

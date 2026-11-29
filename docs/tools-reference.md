@@ -1,6 +1,6 @@
 # Tools reference
 
-All 21 tools with **parameters agents can use**. Provide every option explicitly in prompts or YAML — agents do not read env vars or config files.
+All 28 tools with **parameters agents can use**. Provide every option explicitly in prompts or YAML — agents do not read env vars or config files.
 
 !!! tip
     Run `python -c "import praisonai_bio"` before calling tools from agents or workflows.

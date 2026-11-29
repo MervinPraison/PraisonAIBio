@@ -1,32 +1,43 @@
-# Example — Agent summarises model
-
-**Category:** Big (AI agent) · **Script:** [`examples/big/02_summarise_model.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/02_summarise_model.py)
-
-Plain-English summary of **BIOMD0000000206**.
-
 ---
+title: "02 — Agent: summarise model"
+description: "Agent inspects **BIOMD0000000206** and writes a plain-English summary."
+---
+
+# Example — 02 — Agent: summarise model
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/02_summarise_model.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/02_summarise_model.py)
+
+Agent inspects **BIOMD0000000206** and writes a plain-English summary.
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 export OPENAI_API_KEY=sk-...
 python examples/big/02_summarise_model.py
 ```
 
-**Needs:** Internet + OpenAI API key.
+## Example code
 
----
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="analyst", toolsets=["sbml_analysis"], llm="gpt-4o-mini").start("Summarise BIOMD0000000206"))
+```
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/big/02-summarise-model/output.txt"
-    ```
+```text
+The model **BIOMD0000000206**, titled **Wolf2000_Glycolytic_Oscillations**, has the following key details:
+- **Species**: 9
+- **Reactions**: 11
+- **Compartments**: 1
+- **Parameters**: 18
+If you need further details or specific aspects of this model, let me know!
+```
 
 ---
 
-[← All examples](../index.md)
+[← Agent examples](index.md) · [← All examples](../index.md)

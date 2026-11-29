@@ -1,3 +1,5 @@
+import json
+
 from praisonaiagents import tool
 
 from praisonai_bio.adapters.sedml_adapter import parse_simulation_params
@@ -12,8 +14,6 @@ def sedml_simulate(
     step: float | None = None,
 ) -> str:
     """Run simulation using SED-ML uniformTimeCourse parameters when available."""
-    import json
-
     from praisonai_bio.tools.sedml_parse import sedml_parse
 
     try:
@@ -42,7 +42,9 @@ def sedml_simulate(
 
         from praisonai_bio.tools.simulate_model import simulate_model
 
-        sim = json.loads(simulate_model.run(model_id=model_id, duration=sedml_duration, step=sedml_step))
+        sim = json.loads(
+            simulate_model.run(model_id=model_id, duration=sedml_duration, step=sedml_step)
+        )
         return as_json(
             {
                 "model_id": model_id,

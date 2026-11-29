@@ -1,110 +1,110 @@
-# Install
-
-## From GitHub (development)
-
-```bash
-git clone https://github.com/MervinPraison/PraisonAIBio.git
-cd PraisonAIBio
-pip install -e "src/praisonai-bio"
-python -c "import praisonai_bio"
-```
-
-## From PyPI (when published)
-
-```bash
-pip install praisonai-bio
-python -c "import praisonai_bio"
-```
-
-!!! note
-    PyPI releases track tagged versions on GitHub. Until the first publish, use the GitHub install above.
-
-!!! tip "Required once per session"
-    Always run `import praisonai_bio` before YAML or CLI toolsets.
-
+---
+title: Install
+nav_title: Install
+description: Step-by-step installation of PraisonAIBio from PyPI or source, optional BASICO simulation and PraisonAIUI Studio extras, and environment verification.
 ---
 
-## Optional extras
+# Install
 
-=== "Simulation (BASICO/COPASI)"
+PraisonAIBio works on **macOS**, **Linux**, and **Windows** with **Python 3.10 or newer**.
 
-```bash
-pip install -e "src/praisonai-bio[simulation]"
-# or: pip install "praisonai-bio[simulation]"
+## Quick install (PyPI)
+
+<CodeGroup>
+
+```bash Core only (search, inspect, trust, SBML)
+pip install praisonai-bio
 ```
 
-=== "Plotting"
-
-```bash
-pip install -e "src/praisonai-bio[plot]"
+```bash With Simulation + Interactive Studio (recommended)
+pip install "praisonai-bio[simulation,ui]"
 ```
 
-=== "Everything"
+```bash Everything (simulation, plots, PDF/RAG, UI)
+pip install "praisonai-bio[all]"
+```
 
-```bash
+```bash From GitHub source (contributors)
+git clone https://github.com/MervinPraison/PraisonAIBio.git
+cd PraisonAIBio
 pip install -e "src/praisonai-bio[all,dev]"
 ```
 
----
+</CodeGroup>
 
-## PraisonAI CLI (workflows)
+<Tip title="One import registers everything">
+Always include `import praisonai_bio` once at the top of your Python script before running PraisonAI agents, toolsets, or YAML workflows. It automatically registers all 28 BioModels tools, 10 toolsets, and safety hooks.
+</Tip>
 
-Install the [PraisonAI](https://github.com/MervinPraison/PraisonAI) wrapper for YAML workflows and agents:
+## Choose your optional extras
+
+| Extra | Installs | When you need it |
+|-------|----------|------------------|
+| `simulation` | `copasi-basico>=0.90` | Running ODE time-course simulations, perturbations, parameter scans, and steady states |
+| `ui` | `aiui>=0.3.188` | Launching **PraisonAIBio Studio** (`aiui run apps/bio_studio/app.py`) and building docs (`aiui dev`) |
+| `plot` | `matplotlib>=3.8` | Saving static PNG simulation figures with `custom_plotter` |
+| `rag` | `pypdf>=4.0` | Indexing and querying local publication PDFs |
+| `all` | All of the above | Recommended for researchers who want the complete workbench |
+
+## Verify your installation
+
+Run the built-in health check:
 
 ```bash
-pip install praisonai
-```
-
-Scaffold local agent config:
-
-```bash
-praisonai-bio init   # creates .praisonai/config.yaml + agent templates
-```
-
----
-
-## Verify
-
-```bash
+praisonai-bio doctor
 praisonai-bio validate check
 praisonai-bio tools validate
 ```
 
-Expected: 26 tools, toolsets including `sysbio-full`.
+You should see:
+- `praisonai-bio` version and `praisonaiagents` version
+- `BASICO: OK` (if `[simulation]` is installed)
+- `PraisonAIUI (aiui)` version (if `[ui]` is installed)
+- `28` registered BioModels tools and `sysbio-full` toolset
 
-## Recipes (PraisonAI wrapper)
+## PraisonAI CLI (for YAML workflows & recipes)
 
-Do not use a custom bio recipe CLI. Point the wrapper at this repo:
+To run multi-agent YAML pipelines or packaged recipes from the terminal, install the `praisonai` wrapper:
 
+```bash
+pip install praisonai
+praisonai-bio init
+```
+
+Run a workflow or recipe:
+
+<Tabs>
+<Tab title="YAML Workflow">
+```bash
+praisonai workflow run workflows/cookbooks/glycolysis_demo.yaml
+```
+</Tab>
+<Tab title="Packaged Recipe">
 ```bash
 export PRAISONAI_RECIPE_PATH=recipes/bio
 praisonai recipe run biomodels-discovery --policy bio-public
 ```
-
 Available recipes: `biomodels-discovery`, `biomodels-research`, `biomodels-simulate`, `biomodels-perturb`, `biomodels-report`.
+</Tab>
+</Tabs>
 
----
+## Environment variables
 
-## Environment
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `OPENAI_API_KEY` | *(optional)* | Required only for LLM agent reasoning (`examples/big/`, YAML workflows, AI Chat mode) |
+| `BIOMODELS_BASE_URL` | `https://www.biomodels.org` | Override BioModels REST API endpoint (e.g. local mirror) |
+| `PRAISONAI_POLICY_PACK` | `bio-lab` | Safety policy pack: `bio-public` (read-only) or `bio-lab` (full simulation & export) |
+| `PRAISONAI_REQUIRE_APPROVAL` | `0` | Set to `1` to enforce human approval before perturbations or parameter scans |
+| `PRAISONAI_RECIPE_PATH` | — | Set to `recipes/bio` when running `praisonai recipe run` |
 
-| Variable | Purpose |
-|----------|---------|
-| `OPENAI_API_KEY` | Agent examples (big/) |
-| `BIOMODELS_BASE_URL` | Default `https://www.biomodels.org` |
-| `PRAISONAI_POLICY_PACK` | `bio-public` or `bio-lab` — loads policy/packs/*.yaml |
-| `PRAISONAI_RECIPE_PATH` | Set to `recipes/bio` for wrapper recipes |
+## Preview this documentation locally (PraisonAIUI)
 
----
-
-## Documentation site
-
-Live docs: [https://bio.praison.ai](https://bio.praison.ai)
-
-Local preview:
+This documentation site is built with **PraisonAIUI** (`aiui.yaml`):
 
 ```bash
 pip install -r docs/requirements.txt
-mkdocs serve
+aiui dev
 ```
 
-Next: [Get started](get-started/index.md)
+Next: [Get Started](get-started/index.md) or [Interactive Studio](interactive-ui.md).

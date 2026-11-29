@@ -44,8 +44,9 @@ See [MCP](concepts/mcp.md).
 
 ```bash
 pip install -r docs/requirements.txt
-mkdocs serve    # http://127.0.0.1:8000
-mkdocs build    # output in site/
+aiui run apps/bio_studio/app.py  # Interactive PraisonAIBio Studio
+aiui dev                         # Preview docs at http://127.0.0.1:8000
+aiui build --output site         # Build static PraisonAIUI docs into site/
 ```
 
 Live site: [https://bio.praison.ai](https://bio.praison.ai)

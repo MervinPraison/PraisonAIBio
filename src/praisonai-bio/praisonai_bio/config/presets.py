@@ -36,7 +36,9 @@ DISCOVERY_AGENT: dict[str, Any] = {
         "You are a systems biology discovery agent. Search BioModels.org, rank models, "
         "produce trust scorecards, and summarise SBML structure. Prefer curated models."
     ),
-    "memory": _memory(backend="file", auto_save="biomodels-discovery", history=True, history_limit=15),
+    "memory": _memory(
+        backend="file", auto_save="biomodels-discovery", history=True, history_limit=15
+    ),
     "guardrails": _guardrails(policies=["policy:bio-public"], max_retries=2),
     "execution": _execution(max_iter=25, max_tool_calls_per_turn=8, context_compaction=False),
 }
@@ -66,7 +68,9 @@ ORCHESTRATOR_AGENT: dict[str, Any] = {
         "You coordinate multi-step BioModels workflows: discovery, validation, simulation, "
         "and reporting. Delegate via toolsets and keep a concise audit trail."
     ),
-    "memory": _memory(backend="file", auto_save="biomodels-orchestrator", history=True, history_limit=20),
+    "memory": _memory(
+        backend="file", auto_save="biomodels-orchestrator", history=True, history_limit=20
+    ),
     "guardrails": _guardrails(policies=["policy:bio-public"], max_retries=2),
     "execution": _execution(max_iter=40, max_tool_calls_per_turn=10, context_compaction=False),
 }

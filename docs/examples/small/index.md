@@ -1,10 +1,14 @@
+---
+title: Small Examples (No AI)
+nav_title: Small Examples
+description: Direct BioModels tool calls in 2–10 lines of Python — no AI API key needed.
+---
+
 # Small examples
 
-:material-flash: **No AI** · One BioModels call per script · No API key
+**No AI** · One BioModels call per script · No API key required.
 
-Direct tool calls — fastest way to learn PraisonAIBio.
-
----
+Direct tool calls are the fastest way to learn PraisonAIBio and verify individual BioModels operations.
 
 ## Quick pick
 
@@ -21,7 +25,7 @@ Direct tool calls — fastest way to learn PraisonAIBio.
 | 09 | Repro export bundle | [09 — Repro export](09-repro-export.md) |
 | 10 | SBML reaction graph | [10 — SBML graph](10-sbml-graph.md) |
 
-Each page includes **tested output** from a live run.
+Each page includes **example code** (full + minimal tabs) and **tested output** from a live run.
 
 ---
 

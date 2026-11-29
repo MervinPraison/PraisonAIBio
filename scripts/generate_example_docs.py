@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate example doc pages with embedded tested output snippets."""
+"""Generate example doc pages with inlined source code and tested output (PraisonAIUI + GitHub compatible)."""
 
 from __future__ import annotations
 
@@ -10,240 +10,268 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     {
         "md": "docs/examples/small/01-search.md",
-        "title": "Search BioModels",
-        "cat": "Small (no AI)",
+        "title": "01 — Search BioModels",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/01_search.py",
         "minimal": "examples/minimal/search.py",
-        "desc": "Search curated glycolysis models on BioModels.org.",
-        "run": "python examples/small/01_search.py",
-        "needs": "Internet. No API key.",
         "out": "docs/examples/small/01-search/output.txt",
+        "run": "python examples/small/01_search.py",
+        "desc": "Search BioModels.org for curated glycolysis models without an LLM key.",
     },
     {
         "md": "docs/examples/small/02-model-info.md",
-        "title": "Model metadata",
-        "cat": "Small (no AI)",
+        "title": "02 — Model metadata",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/02_model_info.py",
         "minimal": "examples/minimal/info.py",
-        "desc": "Metadata for **BIOMD0000000206** (Teusink / Wolf glycolysis).",
-        "run": "python examples/small/02_model_info.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/02-model-info/output.txt",
+        "run": "python examples/small/02_model_info.py",
+        "desc": "Fetch metadata and curation fields for **BIOMD0000000206**.",
     },
     {
         "md": "docs/examples/small/03-trust-score.md",
-        "title": "Trust scorecard",
-        "cat": "Small (no AI)",
+        "title": "03 — Trust scorecard",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/03_trust_score.py",
         "minimal": "examples/minimal/trust.py",
-        "desc": "Curation trust check for **BIOMD0000000206**.",
-        "run": "python examples/small/03_trust_score.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/03-trust-score/output.txt",
+        "run": "python examples/small/03_trust_score.py",
+        "desc": "Compute curation and publication trust score for **BIOMD0000000206**.",
     },
     {
         "md": "docs/examples/small/04-validate-sbml.md",
-        "title": "Validate SBML",
-        "cat": "Small (no AI)",
+        "title": "04 — Validate SBML",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/04_validate_sbml.py",
         "minimal": "examples/minimal/validate.py",
-        "desc": "Check SBML structure for **BIOMD0000000206**.",
-        "run": "python examples/small/04_validate_sbml.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/04-validate-sbml/output.txt",
+        "run": "python examples/small/04_validate_sbml.py",
+        "desc": "Download and validate SBML structure (species, reactions, root element).",
     },
     {
         "md": "docs/examples/small/05-simulate.md",
-        "title": "Simulate",
-        "cat": "Small (no AI)",
+        "title": "05 — Simulate model",
+        "cat": "Small (BASICO simulation)",
         "script": "examples/small/05_simulate.py",
         "minimal": "examples/minimal/simulate.py",
-        "desc": "10 time-unit baseline simulation of **BIOMD0000000206**.",
-        "run": "python examples/small/05_simulate.py",
-        "needs": "Internet + BASICO (`pip install -e \"src/praisonai-bio[simulation]\"`).",
         "out": "docs/examples/small/05-simulate/output.txt",
+        "run": 'pip install "praisonai-bio[simulation]"\npython examples/small/05_simulate.py',
+        "desc": "Run a time-course simulation of **BIOMD0000000206** with BASICO/COPASI.",
     },
     {
         "md": "docs/examples/small/06-perturb.md",
-        "title": "Perturb parameter",
-        "cat": "Small (no AI)",
+        "title": "06 — Parameter perturbation",
+        "cat": "Small (BASICO simulation)",
         "script": "examples/small/06_perturb.py",
         "minimal": "examples/minimal/perturb.py",
-        "desc": "Change **vGAPD** and re-simulate **BIOMD0000000206**.",
-        "run": "python examples/small/06_perturb.py",
-        "needs": "Internet + BASICO.",
         "out": "docs/examples/small/06-perturb/output.txt",
+        "run": "python examples/small/06_perturb.py",
+        "desc": "Run a perturbed simulation with an overridden parameter on **BIOMD0000000206**.",
     },
     {
         "md": "docs/examples/small/07-compare-models.md",
-        "title": "Compare models",
-        "cat": "Small (no AI)",
+        "title": "07 — Compare two models",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/07_compare_models.py",
         "minimal": "examples/minimal/compare_models.py",
-        "desc": "Compare **BIOMD0000000206** vs **BIOMD0000000064**.",
-        "run": "python examples/small/07_compare_models.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/07-compare-models/output.txt",
+        "run": "python examples/small/07_compare_models.py",
+        "desc": "Compare **BIOMD0000000206** and **BIOMD0000000064** metadata and SBML structure.",
     },
     {
         "md": "docs/examples/small/08-compare-sims.md",
-        "title": "Compare simulations",
-        "cat": "Small (no AI)",
+        "title": "08 — Compare simulations (offline)",
+        "cat": "Small (offline — no network)",
         "script": "examples/small/08_compare_sims.py",
         "minimal": "examples/minimal/compare_runs.py",
-        "desc": "Compare two simulation outputs (RMSE, AUC). **Works offline.**",
-        "run": "python examples/small/08_compare_sims.py",
-        "needs": "None — offline.",
         "out": "docs/examples/small/08-compare-sims/output.txt",
+        "run": "python examples/small/08_compare_sims.py",
+        "desc": "Compare baseline vs perturbed trajectories with RMSE, peak time, and AUC.",
     },
     {
         "md": "docs/examples/small/09-repro-export.md",
-        "title": "Repro export",
-        "cat": "Small (no AI)",
+        "title": "09 — Reproducibility bundle export",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/09_repro_export.py",
         "minimal": "examples/minimal/export.py",
-        "desc": "Export repro bundle to `/tmp/glycolysis_bundle`.",
-        "run": "python examples/small/09_repro_export.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/09-repro-export/output.txt",
+        "run": "python examples/small/09_repro_export.py",
+        "desc": "Export SBML, metadata, COMBINE archive, commands, and SHA-256 checksums.",
     },
     {
         "md": "docs/examples/small/10-sbml-graph.md",
-        "title": "SBML reaction graph",
-        "cat": "Small (no AI)",
+        "title": "10 — SBML reaction graph",
+        "cat": "Small (direct tool, no AI)",
         "script": "examples/small/10_sbml_graph.py",
         "minimal": "examples/minimal/graph.py",
-        "desc": "Reaction map for **BIOMD0000000206**.",
-        "run": "python examples/small/10_sbml_graph.py",
-        "needs": "Internet.",
         "out": "docs/examples/small/10-sbml-graph/output.txt",
+        "run": "python examples/small/10_sbml_graph.py",
+        "desc": "Convert **BIOMD0000000206** into a species-reaction graph (nodes and edges).",
     },
     {
         "md": "docs/examples/big/01-find-models.md",
-        "title": "Agent finds models",
-        "cat": "Big (AI agent)",
+        "title": "01 — Agent: find models",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/01_find_models.py",
         "minimal": "examples/minimal/agent.py",
-        "desc": "Agent searches BioModels for curated yeast glycolysis models.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/01_find_models.py",
-        "needs": "Internet + OpenAI API key.",
         "out": "docs/examples/big/01-find-models/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/01_find_models.py",
+        "desc": "Ask an AI agent with `biomodels-readonly` to find and recommend glycolysis models.",
     },
     {
         "md": "docs/examples/big/02-summarise-model.md",
-        "title": "Agent summarises model",
-        "cat": "Big (AI agent)",
+        "title": "02 — Agent: summarise model",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/02_summarise_model.py",
-        "desc": "Plain-English summary of **BIOMD0000000206**.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/02_summarise_model.py",
-        "needs": "Internet + OpenAI API key.",
         "out": "docs/examples/big/02-summarise-model/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/02_summarise_model.py",
+        "desc": "Agent inspects **BIOMD0000000206** and writes a plain-English summary.",
     },
     {
         "md": "docs/examples/big/03-discovery-study.md",
-        "title": "Discovery study",
-        "cat": "Big (AI agent)",
+        "title": "03 — Agent: discovery study",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/03_discovery_study.py",
-        "desc": "Agent picks the best curated MAPK model.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/03_discovery_study.py",
-        "needs": "Internet + OpenAI API key.",
         "out": "docs/examples/big/03-discovery-study/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/03_discovery_study.py",
+        "desc": "Multi-tool discovery: search, rank, and score curated glycolysis models.",
     },
     {
         "md": "docs/examples/big/04-glycolysis-demo.md",
-        "title": "Glycolysis demo",
-        "cat": "Big (AI agent)",
+        "title": "04 — Agent: full glycolysis demo",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/04_glycolysis_demo.py",
-        "desc": "Summarise and simulate **BIOMD0000000206** in one agent run.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/04_glycolysis_demo.py",
-        "needs": "Internet + OpenAI API key + BASICO for simulation.",
         "out": "docs/examples/big/04-glycolysis-demo/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/04_glycolysis_demo.py",
+        "desc": "End-to-end agent study of **BIOMD0000000206** with `sysbio-core`.",
     },
     {
         "md": "docs/examples/big/05-perturb-compare.md",
-        "title": "Perturb and compare",
-        "cat": "Big (AI agent)",
+        "title": "05 — Agent: perturb and compare",
+        "cat": "Big (AI agent + BASICO, needs OPENAI_API_KEY)",
         "script": "examples/big/05_perturb_compare.py",
-        "desc": "Agent compares baseline vs perturbed simulation for **BIOMD0000000206**.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/05_perturb_compare.py",
-        "needs": "Internet + OpenAI API key + BASICO.",
         "out": "docs/examples/big/05-perturb-compare/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/05_perturb_compare.py",
+        "desc": "Simulation agent compares baseline vs parameter perturbation.",
     },
     {
         "md": "docs/examples/big/06-full-repro-study.md",
-        "title": "Full repro study",
-        "cat": "Big (AI agent)",
+        "title": "06 — Agent: full repro study",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/06_full_repro_study.py",
-        "desc": "Agent exports a reproducibility bundle for **BIOMD0000000206**.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/06_full_repro_study.py",
-        "needs": "Internet + OpenAI API key.",
         "out": "docs/examples/big/06-full-repro-study/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/06_full_repro_study.py",
+        "desc": "Agent exports a complete reproducibility bundle for **BIOMD0000000206**.",
     },
     {
         "md": "docs/examples/big/07-agent-with-configs.md",
-        "title": "Agent with presets + skills",
-        "cat": "Big (AI agent)",
+        "title": "07 — Agent with presets and skills",
+        "cat": "Big (AI agent, needs OPENAI_API_KEY)",
         "script": "examples/big/07_agent_with_configs.py",
-        "desc": "Discovery preset, policy guardrails, and bio skills on one agent.",
-        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/07_agent_with_configs.py",
-        "needs": "Internet + OpenAI API key.",
         "out": "docs/examples/big/07-agent-with-configs/output.txt",
+        "run": "export OPENAI_API_KEY=sk-...\npython examples/big/07_agent_with_configs.py",
+        "desc": "Use `DISCOVERY_AGENT` preset (memory, guardrails, execution) with `skills/`.",
     },
 ]
 
+OUTPUT_COLLAPSE_BYTES = 2500
+MAX_OUTPUT_CHARS = 8000
 
-def render(page: dict) -> str:
-    gh = "https://github.com/MervinPraison/PraisonAIBio/blob/main"
+
+def _read_text(rel: str) -> str:
+    path = ROOT / rel
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8", errors="replace").strip()
+
+
+def _code_section(page: dict) -> str:
     script = page["script"]
     minimal = page.get("minimal")
-    out = page["out"]
-    run_block = page["run"]
-    if "\n" in run_block:
-        run_md = "```bash\npip install -e \"src/praisonai-bio\"\n" + run_block + "\n```"
-    else:
-        run_md = f"```bash\npip install -e \"src/praisonai-bio\"\n{run_block}\n```"
-
-    minimal_line = ""
+    full_code = _read_text(script)
     if minimal:
-        minimal_line = f"\n**Minimal (2 lines):** [`{minimal}`]({gh}/{minimal})"
+        min_code = _read_text(minimal)
+        return (
+            "## Example code\n\n"
+            "<Tabs>\n"
+            f'<Tab title="Full script ({script})">\n\n'
+            f"```python\n{full_code}\n```\n\n"
+            "</Tab>\n"
+            f'<Tab title="Minimal ({minimal})">\n\n'
+            f"```python\n{min_code}\n```\n\n"
+            "</Tab>\n"
+            "</Tabs>\n"
+        )
+    return f"## Example code\n\n```python\n{full_code}\n```\n"
 
-    return f"""# Example — {page["title"]}
 
-**Category:** {page["cat"]} · **Script:** [`{script}`]({gh}/{script}){minimal_line}
+def _output_section(page: dict) -> str:
+    out_ref = page["out"]
+    text = _read_text(out_ref)
+    if not text:
+        return "## Tested output\n\nRun the command above to view live output.\n"
+    size = len(text.encode("utf-8"))
+    if len(text) > MAX_OUTPUT_CHARS:
+        text = text[:MAX_OUTPUT_CHARS] + "\n... (truncated for readability)"
+    if size > OUTPUT_COLLAPSE_BYTES:
+        return (
+            "## Tested output\n\n"
+            "Captured live via `./scripts/capture_example_outputs.sh`.\n\n"
+            f'<Accordion title="Expand full output ({size:,} bytes)">\n\n'
+            f"```text\n{text}\n```\n\n"
+            "</Accordion>\n"
+        )
+    return (
+        "## Tested output\n\n"
+        "Captured live via `./scripts/capture_example_outputs.sh`.\n\n"
+        f"```text\n{text}\n```\n"
+    )
+
+
+def _footer(page: dict) -> str:
+    md = page["md"]
+    if "/small/" in md:
+        return "[← Small examples](index.md) · [← All examples](../index.md)"
+    if "/big/" in md:
+        return "[← Agent examples](index.md) · [← All examples](../index.md)"
+    return "[← All examples](../index.md)"
+
+
+def render(page: dict) -> str:
+    run_block = page["run"]
+    run_md = f"```bash\npip install praisonai-bio\n{run_block}\n```"
+    gh_url = f"https://github.com/MervinPraison/PraisonAIBio/blob/main/{page['script']}"
+    return f"""---
+title: "{page["title"]}"
+description: "{page["desc"].replace('"', "'")}"
+---
+
+# Example — {page["title"]}
+
+**Category:** {page["cat"]} · **Script:** [`{page["script"]}`]({gh_url})
 
 {page["desc"]}
-
----
 
 ## How to run
 
 {run_md}
 
-**Needs:** {page["needs"]}
+{_code_section(page).rstrip()}
+
+{_output_section(page).rstrip()}
 
 ---
 
-## Tested output
-
-Live capture from `./scripts/capture_example_outputs.sh`.
-
-??? "Click to view full output"
-    ```text
-    --8<-- "{out}"
-    ```
-
----
-
-[← All examples](../index.md)
+{_footer(page)}
 """
 
 
 def main() -> None:
     for page in PAGES:
-        path = ROOT / page["md"]
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render(page), encoding="utf-8")
-        print(f"Wrote {path.relative_to(ROOT)}")
+        out_path = ROOT / page["md"]
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(render(page), encoding="utf-8")
+        print(f"Wrote {page['md']}")
 
 
 if __name__ == "__main__":

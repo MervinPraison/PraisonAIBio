@@ -1,73 +1,52 @@
+---
+title: Examples
+nav_title: Overview
+description: Runnable Python scripts, interactive notebooks, and AI agent studies with captured live outputs from BioModels.org.
+---
+
 # Examples
 
 Runnable scripts with **recorded sample output** (captured from live runs against BioModels.org).
 
-<div class="grid cards" markdown="1">
-
--   :material-lightning-bolt:{ .lg .middle } **Minimal — 2 lines**
-
-    ---
-
-    Shortest possible scripts. Same tools, fewer lines.
-
-    [:octicons-arrow-right-24: Minimal examples](minimal/index.md)
-
--   :material-database:{ .lg .middle } **Small — no AI**
-
-    ---
-
-    10 direct tool calls. No API key. Fastest learning path.
-
-    [:octicons-arrow-right-24: Small examples](small/index.md)
-
--   :material-robot:{ .lg .middle } **Agent — with AI**
-
-    ---
-
-    PraisonAI agents using `gpt-4o-mini` and BioModels toolsets.
-
-    [:octicons-arrow-right-24: Agent examples](big/index.md)
-
--   :material-notebook:{ .lg .middle } **Notebooks**
-
-    ---
-
-    Five Jupyter notebooks for interactive workflows.
-
-    [:octicons-arrow-right-24: Notebooks](notebooks/index.md)
-
-</div>
-
----
+<CardGroup cols={2}>
+<Card title="Minimal — 2 lines" icon="zap" href="minimal/index.md">
+Shortest possible scripts. Same tools, fewest lines.
+</Card>
+<Card title="Small — no AI" icon="database" href="small/index.md">
+10 direct tool calls. No API key. Fastest learning path.
+</Card>
+<Card title="Agent — with AI" icon="bot" href="big/index.md">
+7 PraisonAI agent walkthroughs using BioModels toolsets and presets.
+</Card>
+<Card title="Notebooks" icon="book-open" href="notebooks/index.md">
+Interactive Jupyter notebooks for step-by-step discovery and simulation.
+</Card>
+</CardGroup>
 
 ## Before you run
 
 ```bash
-cd PraisonAIBio
-pip install -e "src/praisonai-bio"
+pip install "praisonai-bio[simulation]"
 python -c "import praisonai_bio"
 ```
 
-Agent examples also need:
+Agent examples also need an OpenAI API key:
 
 ```bash
 export OPENAI_API_KEY=sk-...
-pip install -e "src/praisonai-bio[simulation]"   # optional — for BASICO simulation
 ```
 
-Regenerate all saved outputs:
+Regenerate all saved outputs from a source checkout:
 
 ```bash
 ./scripts/capture_example_outputs.sh
 ```
 
-**Not sure which to run?** → [Interactive guide](../interactive-guide.md)
-
----
+Not sure which path to pick? Try the [Interactive Guide](../interactive-guide.md) or launch the [Interactive Studio](../interactive-ui.md).
 
 ## All examples
 
-### Small — direct tools
+### Small — direct tools (no AI)
 
 | Example | Script | Docs |
 |---------|--------|------|
@@ -90,11 +69,13 @@ Regenerate all saved outputs:
 | Summarise model | `examples/big/02_summarise_model.py` | [02 — Summarise](big/02-summarise-model.md) |
 | Discovery study | `examples/big/03_discovery_study.py` | [03 — Discovery](big/03-discovery-study.md) |
 | Glycolysis demo | `examples/big/04_glycolysis_demo.py` | [04 — Glycolysis](big/04-glycolysis-demo.md) |
+| Perturb + compare | `examples/big/05_perturb_compare.py` | [05 — Perturb compare](big/05-perturb-compare.md) |
+| Full repro study | `examples/big/06_full_repro_study.py` | [06 — Full repro](big/06-full-repro-study.md) |
+| Presets + skills | `examples/big/07_agent_with_configs.py` | [07 — Agent configs](big/07-agent-with-configs.md) |
 
-!!! note "Agent output varies"
-    LLM replies differ slightly each run. Saved `output.txt` files show a real capture.
-
----
+<Note title="Agent output varies">
+LLM replies differ slightly each run. Captured outputs on each page come from real live runs.
+</Note>
 
 ## YAML workflows
 

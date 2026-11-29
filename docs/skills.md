@@ -27,13 +27,13 @@ Catalog: `skills/catalog.json`
 | SysBio orchestrator | Multi-step pipeline |
 | Repro enforcer | Export study bundle |
 
-<details markdown="1">
-<summary>Developer: how skills are registered</summary>
+<Accordion title="Developer: how skills are registered">
 
 Catalog: `skills/catalog.json` · Template: `skills/SKILL-TEMPLATE.md`
 
 See sections below for adding new skills.
-</details>
+
+</Accordion>
 
 ---
 

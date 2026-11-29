@@ -12,7 +12,7 @@ _INDEX_DIR = Path.home() / ".praisonai" / "biomodels-articles"
 def _knowledge_search(query: str, limit: int = 5) -> list[dict[str, Any]] | None:
     """Use SDK Knowledge when available."""
     try:
-        from praisonaiagents import KnowledgeConfig, Knowledge
+        from praisonaiagents import Knowledge, KnowledgeConfig
 
         knowledge = Knowledge(config=KnowledgeConfig(sources=[str(_INDEX_DIR)]))
         if hasattr(knowledge, "search"):
@@ -34,7 +34,7 @@ def index_publication(model_id: str, metadata: dict[str, Any]) -> dict[str, Any]
     record = {"model_id": model_id, **metadata}
     path.write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")
     try:
-        from praisonaiagents import KnowledgeConfig, Knowledge
+        from praisonaiagents import Knowledge, KnowledgeConfig
 
         knowledge = Knowledge(config=KnowledgeConfig(sources=[str(_INDEX_DIR)]))
         if hasattr(knowledge, "index"):

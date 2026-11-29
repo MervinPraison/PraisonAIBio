@@ -71,6 +71,8 @@ def _skip_reason(rel: str) -> str | None:
         if not ok:
             return "BASICO not installed"
     if rel in AGENT | MCP:
+        if os.environ.get("RUN_AGENT_EXAMPLES") != "1":
+            return "Set RUN_AGENT_EXAMPLES=1 to run live LLM/MCP examples in unit tests"
         if not os.environ.get("OPENAI_API_KEY"):
             return "OPENAI_API_KEY not set"
     if rel in MCP and not shutil.which("praisonai-bio-mcp"):

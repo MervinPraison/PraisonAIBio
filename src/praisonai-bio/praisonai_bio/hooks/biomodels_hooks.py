@@ -8,7 +8,9 @@ logger = logging.getLogger("praisonai_bio.hooks")
 
 
 def log_biomodels_call(event) -> None:
-    tool_name = getattr(event, "tool_name", None) or getattr(event, "extra", {}).get("tool_name", "unknown")
+    tool_name = getattr(event, "tool_name", None) or getattr(event, "extra", {}).get(
+        "tool_name", "unknown"
+    )
     logger.info("BioModels call: %s", tool_name)
     import os
 

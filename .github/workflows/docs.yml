@@ -6,11 +6,15 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '23 4 * * *'
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
 
 jobs:
   build-deploy:
@@ -22,26 +26,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install MkDocs
+      - name: Install PraisonAIUI
         run: pip install -r docs/requirements.txt
 
-      - name: Check out shared theme
-        if: github.event_name != 'pull_request'
-        uses: actions/checkout@v4
-        with:
-          repository: MervinPraison/praisonai-docs-theme
-          ssh-key: ${{ secrets.PRAISONAI_THEME_DEPLOY_KEY }}
-          persist-credentials: false
-          path: .praisonai-theme
+      - name: Validate docs
+        run: aiui validate
 
-      - name: Install shared theme
-        if: github.event_name != 'pull_request'
+      - name: Build site with PraisonAIUI
         run: |
-          pip install ./.praisonai-theme
-          echo "PRAISONAI_THEME=praisonai" >> "$GITHUB_ENV"
-
-      - name: Build site
-        run: mkdocs build --strict
+          aiui build --output site --minify --base-path auto
+          if [ -f CNAME ]; then cp CNAME site/CNAME; fi
 
       - name: Deploy to GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

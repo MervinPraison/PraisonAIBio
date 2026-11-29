@@ -1,13 +1,15 @@
 # praisonai-bio
 
-PraisonAI domain plugin for BioModels.org systems biology.
+PraisonAI domain plugin and interactive PraisonAIUI workbench for BioModels.org systems biology.
 
 ## Install
 
 ```bash
+pip install "praisonai-bio[simulation,ui]"
+# or core only
 pip install praisonai-bio
 # or from source
-pip install -e ".[simulation,plot,rag,dev]"
+pip install -e ".[all,dev]"
 ```
 
 ## Quick start
@@ -17,14 +19,19 @@ import praisonai_bio
 from praisonaiagents import Agent
 from praisonai_bio.config.presets import DISCOVERY_AGENT
 
-agent = Agent(name="scout", **DISCOVERY_AGENT)
+agent = Agent(**DISCOVERY_AGENT, toolsets=["biomodels-readonly"])
 print(agent.start("Find curated glycolysis models"))
+```
+
+## Interactive Studio (PraisonAIUI)
+
+```bash
+aiui run apps/bio_studio/app.py
 ```
 
 ## Workflows and recipes
 
 ```bash
-import praisonai_bio  # required before YAML/CLI toolsets
 praisonai workflow run workflows/cookbooks/full_platform_pipeline.yaml
 export PRAISONAI_RECIPE_PATH=recipes/bio
 praisonai recipe run biomodels-discovery --policy bio-public
@@ -36,7 +43,7 @@ praisonai recipe run biomodels-discovery --policy bio-public
 praisonai-bio-mcp
 ```
 
-Exposes the full `sysbio-full` toolset (26 tools).
+Exposes the full `sysbio-full` toolset (28 tools).
 
 ## Docs
 

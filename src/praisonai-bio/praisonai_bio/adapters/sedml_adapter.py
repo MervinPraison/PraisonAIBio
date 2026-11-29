@@ -14,7 +14,9 @@ def parse_simulation_params(content: bytes) -> dict[str, Any]:
         end = sim.get("outputEndTime") or sim.get("end")
         step = sim.get("outputStepSize") or sim.get("step")
         try:
-            duration = float(end) - float(initial) if end is not None and initial is not None else None
+            duration = (
+                float(end) - float(initial) if end is not None and initial is not None else None
+            )
             step_f = float(step) if step is not None else None
         except (TypeError, ValueError):
             duration, step_f = None, None

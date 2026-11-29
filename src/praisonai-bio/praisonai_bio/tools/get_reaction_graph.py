@@ -2,7 +2,13 @@ from pathlib import Path
 
 from praisonaiagents import tool
 
-from praisonai_bio.tools._helpers import as_json, get_client, normalise_model_id
+from praisonai_bio.tools._helpers import (
+    as_json,
+    extract_file_entries,
+    file_entry_name,
+    get_client,
+    normalise_model_id,
+)
 from praisonai_bio.tools.sbml_to_graph import sbml_to_graph
 
 
@@ -17,10 +23,9 @@ def get_reaction_graph(
     client = get_client()
     try:
         files = client.list_files(model_id)
-        candidates = files if isinstance(files, list) else files.get("files", [])
-        graph_names = []
-        for item in candidates:
-            name = item.get("filename") or item.get("name") or ""
+        graph_names: list[str] = []
+        for item in extract_file_entries(files):
+            name = file_entry_name(item)
             lower = name.lower()
             if lower.endswith(".png") or lower.endswith(".svg") or "graph" in lower:
                 graph_names.append(name)
@@ -32,7 +37,9 @@ def get_reaction_graph(
                 out.mkdir(parents=True, exist_ok=True)
                 dest = out / Path(chosen).name
                 dest.write_bytes(content)
-                return as_json({"model_id": model_id, "file": str(dest), "format": Path(chosen).suffix})
+                return as_json(
+                    {"model_id": model_id, "file": str(dest), "format": Path(chosen).suffix}
+                )
             return as_json(
                 {
                     "model_id": model_id,

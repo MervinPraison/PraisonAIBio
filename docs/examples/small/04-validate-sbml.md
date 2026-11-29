@@ -1,32 +1,55 @@
-# Example — Validate SBML
-
-**Category:** Small (no AI) · **Script:** [`examples/small/04_validate_sbml.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/04_validate_sbml.py)
-**Minimal (2 lines):** [`examples/minimal/validate.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/minimal/validate.py)
-
-Check SBML structure for **BIOMD0000000206**.
-
 ---
+title: "04 — Validate SBML"
+description: "Download and validate SBML structure (species, reactions, root element)."
+---
+
+# Example — 04 — Validate SBML
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/04_validate_sbml.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/04_validate_sbml.py)
+
+Download and validate SBML structure (species, reactions, root element).
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 python examples/small/04_validate_sbml.py
 ```
 
-**Needs:** Internet.
+## Example code
 
----
+<Tabs>
+<Tab title="Full script (examples/small/04_validate_sbml.py)">
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_validate.run(model_id="BIOMD0000000206"))
+```
+
+</Tab>
+<Tab title="Minimal (examples/minimal/validate.py)">
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_validate.run(model_id="BIOMD0000000206"))
+```
+
+</Tab>
+</Tabs>
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/small/04-validate-sbml/output.txt"
-    ```
+```text
+{
+  "valid": true,
+  "species_count": 9,
+  "reaction_count": 11,
+  "issues": []
+}
+```
 
 ---
 
-[← All examples](../index.md)
+[← Small examples](index.md) · [← All examples](../index.md)

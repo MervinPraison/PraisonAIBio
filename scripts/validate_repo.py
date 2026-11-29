@@ -204,6 +204,7 @@ PLAN_PATHS: dict[str, list[str]] = {
         "docs/index.md",
         "docs/get-started.md",
         "docs/install.md",
+        "docs/interactive-ui.md",
         "docs/quick-tasks.md",
         "docs/for-researchers.md",
         "docs/tools-at-a-glance.md",
@@ -218,7 +219,12 @@ PLAN_PATHS: dict[str, list[str]] = {
         "docs/development.md",
         "docs/plan-validation.md",
     ],
-    "mkdocs": ["mkdocs.yml", "docs/requirements.txt"],
+    "praisonaiui": [
+        "aiui.yaml",
+        "docs/requirements.txt",
+        "apps/bio_studio/app.py",
+        "src/praisonai-bio/praisonai_bio/ui/app.py",
+    ],
 }
 
 T2B_TOOLS = [

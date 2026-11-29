@@ -1,6 +1,11 @@
 from praisonaiagents import tool
 
-from praisonai_bio.adapters.basico_adapter import load_model
+from praisonai_bio.adapters.basico_adapter import (
+    load_model,
+    run_timecourse,
+    set_model_parameter,
+    summarize_timecourse,
+)
 from praisonai_bio.tools._helpers import as_json, normalise_model_id
 
 
@@ -10,26 +15,42 @@ def parameter_scan(
     parameter: str,
     start: float,
     end: float,
-    steps: int = 10,
+    steps: int = 5,
+    duration: float = 50.0,
+    step: float = 1.0,
 ) -> str:
-    """Scan a model parameter across a range and report summary statistics."""
+    """Scan a model parameter across a range and report simulation summary statistics per point."""
     try:
-        model = load_model(model_id=normalise_model_id(model_id))
-        import pandas as pd
+        if steps < 1:
+            return as_json({"error": f"steps must be >= 1, got {steps}"})
+        norm_id = normalise_model_id(model_id)
+        model = load_model(model_id=norm_id)
 
-        values = []
-        step_size = (end - start) / max(steps - 1, 1)
+        points: list[dict] = []
+        step_size = (end - start) / max(steps - 1, 1) if steps > 1 else 0.0
         for i in range(steps):
-            val = start + i * step_size
-            try:
-                from basico import set_reaction_parameters
-
-                set_reaction_parameters({parameter: val}, model=model)
-            except Exception:
-                pass
-            values.append({"parameter_value": val})
-        return as_json({"parameter": parameter, "scan": values, "note": "Extend with simulate_model per point"})
+            val = float(start + i * step_size)
+            applied = set_model_parameter(model, parameter, val)
+            result = run_timecourse(model, duration=duration, step=step)
+            _, summary = summarize_timecourse(result, max_points=50)
+            points.append(
+                {
+                    "parameter_value": round(val, 6),
+                    "parameter_kind": applied.get("kind"),
+                    "species_stats": summary.get("species_stats", {}),
+                }
+            )
+        return as_json(
+            {
+                "model_id": norm_id,
+                "parameter": parameter,
+                "range": [start, end],
+                "steps": steps,
+                "duration": duration,
+                "scan": points,
+            }
+        )
     except ImportError as exc:
-        return as_json({"error": str(exc)})
+        return as_json({"error": str(exc), "hint": "pip install praisonai-bio[simulation]"})
     except Exception as exc:
         return as_json({"error": str(exc)})

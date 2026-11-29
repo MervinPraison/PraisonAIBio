@@ -1,33 +1,74 @@
-# Example — Agent finds models
-
-**Category:** Big (AI agent) · **Script:** [`examples/big/01_find_models.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/01_find_models.py)
-**Minimal (2 lines):** [`examples/minimal/agent.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/minimal/agent.py)
-
-Agent searches BioModels for curated yeast glycolysis models.
-
 ---
+title: "01 — Agent: find models"
+description: "Ask an AI agent with `biomodels-readonly` to find and recommend glycolysis models."
+---
+
+# Example — 01 — Agent: find models
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/01_find_models.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/01_find_models.py)
+
+Ask an AI agent with `biomodels-readonly` to find and recommend glycolysis models.
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 export OPENAI_API_KEY=sk-...
 python examples/big/01_find_models.py
 ```
 
-**Needs:** Internet + OpenAI API key.
+## Example code
 
----
+<Tabs>
+<Tab title="Full script (examples/big/01_find_models.py)">
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="scout", toolsets=["biomodels-readonly"], llm="gpt-4o-mini").start("Find curated yeast glycolysis models"))
+```
+
+</Tab>
+<Tab title="Minimal (examples/minimal/agent.py)">
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="scout", toolsets=["biomodels-readonly"], llm="gpt-4o-mini").start("Find curated glycolysis models"))
+```
+
+</Tab>
+</Tabs>
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/big/01-find-models/output.txt"
-    ```
+```text
+Here are some curated models related to yeast glycolysis available in the BioModels database:
+1. **[Smallbone2013 - Yeast metabolic model with linlog rate law](https://www.biomodels.org/BIOMD0000000471)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+2. **[Smallbone2013 - Yeast metabolic model with modular rate law](https://www.biomodels.org/BIOMD0000000472)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+3. **[Smallbone2013 - Yeast metabolic model with modular rate law, merged with Pritchard 2002](https://www.biomodels.org/BIOMD0000000473)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+4. **[Wolf2000 - Cellular interaction on glycolytic oscillations in yeast](https://www.biomodels.org/BIOMD0000000691)**
+   - Submission Date: June 23, 2010
+   - Submitter: Camille Laibe
+   - Format: SBML
+5. **[Teusink2000_Glycolysis](https://www.biomodels.org/BIOMD0000000064)**
+   - Submission Date: August 14, 2006
+   - Submitter: Nicolas Le Nôtre
+   - Format: SBML
+These models are manually curated, which ensures a higher level of reliability and accuracy. Let me know if you need more information on any specific model!
+```
 
 ---
 
-[← All examples](../index.md)
+[← Agent examples](index.md) · [← All examples](../index.md)

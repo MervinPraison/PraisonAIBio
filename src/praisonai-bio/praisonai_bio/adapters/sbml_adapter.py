@@ -27,13 +27,21 @@ def parse_structure(content: bytes) -> dict[str, Any]:
             "id": el.get("id"),
             "name": el.get("name"),
             "reversible": el.get("reversible"),
-            "reactants": [r.get("species") for r in el.findall(".//{*}listOfReactants/{*}speciesReference")],
-            "products": [p.get("species") for p in el.findall(".//{*}listOfProducts/{*}speciesReference")],
+            "reactants": [
+                r.get("species") for r in el.findall(".//{*}listOfReactants/{*}speciesReference")
+            ],
+            "products": [
+                p.get("species") for p in el.findall(".//{*}listOfProducts/{*}speciesReference")
+            ],
         }
         for el in root.findall(".//{*}reaction")
     ]
-    compartments = [{"id": el.get("id"), "name": el.get("name")} for el in root.findall(".//{*}compartment")]
-    parameters = [{"id": el.get("id"), "value": el.get("value")} for el in root.findall(".//{*}parameter")]
+    compartments = [
+        {"id": el.get("id"), "name": el.get("name")} for el in root.findall(".//{*}compartment")
+    ]
+    parameters = [
+        {"id": el.get("id"), "value": el.get("value")} for el in root.findall(".//{*}parameter")
+    ]
     model_el = root.find(".//{*}model")
     return {
         "root": _local_tag(root.tag),

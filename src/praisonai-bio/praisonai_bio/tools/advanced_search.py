@@ -16,9 +16,10 @@ def advanced_search(
     """Advanced BioModels search with field filters and sorting."""
     try:
         client = get_client()
-        q = BioModelsClient.curated_filter(query, curated_only=curated_only)
-        if field and field not in q.lower():
-            q = f'{field}:"{query}"' if query else q
+        base_query = query
+        if field and query and f"{field.lower()}:" not in query.lower():
+            base_query = f'{field}:"{query}"'
+        q = BioModelsClient.curated_filter(base_query, curated_only=curated_only)
         result = client.search_advanced(query=q, offset=offset, num_results=num_results, sort=sort)
         models = extract_models(result)
         if models:

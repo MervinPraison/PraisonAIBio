@@ -9,7 +9,9 @@ logger = logging.getLogger("praisonai_bio.hooks.simulation")
 
 
 def _model_id_from_event(event) -> str:
-    tool_input = getattr(event, "tool_input", None) or getattr(event, "extra", {}).get("tool_input") or {}
+    tool_input = (
+        getattr(event, "tool_input", None) or getattr(event, "extra", {}).get("tool_input") or {}
+    )
     if isinstance(tool_input, dict):
         return tool_input.get("model_id") or tool_input.get("modelId") or "unknown"
     return "unknown"
@@ -36,9 +38,13 @@ def approval_gate(event) -> Any:
     if tool_name not in {"parameter_scan", "simulate_perturbation"}:
         return HookResult.allow()
     if os.environ.get("PRAISONAI_REQUIRE_APPROVAL") != "1":
-        logger.info("Approval recommended for %s (set PRAISONAI_REQUIRE_APPROVAL=1 to enforce)", tool_name)
+        logger.info(
+            "Approval recommended for %s (set PRAISONAI_REQUIRE_APPROVAL=1 to enforce)", tool_name
+        )
         return HookResult.allow()
-    approved = getattr(event, "approved", None) or getattr(event, "extra", {}).get("approved", False)
+    approved = getattr(event, "approved", None) or getattr(event, "extra", {}).get(
+        "approved", False
+    )
     if not approved:
         return HookResult.block(f"Approval required before {tool_name}")
     return HookResult.allow()

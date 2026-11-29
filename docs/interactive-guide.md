@@ -1,260 +1,176 @@
-# Interactive guide
-
-**Who this is for:** researchers and lab scientists — not developers.
-
-**Last checked:** automated tests on PraisonAIBio v0.2.0 (51 checks passed, repo validated, benchmarks green).
-
 ---
+title: Interactive Guide
+nav_title: Interactive Guide
+description: Plain-English decision guide, BASICO checklist, trust score explanation, and troubleshooting for biologists and non-developers.
+---
+
+# Interactive Guide
+
+**Who this is for:** biologists, wet-lab scientists, and systems modellers — no software engineering background needed.
 
 ## At a glance
 
-| Area | Status | Plain English |
-|------|--------|---------------|
-| Find models | ✅ | Search and rank BioModels in minutes |
-| Read model structure | ✅ | Summarise SBML and reaction maps |
-| Simulate | ⚠️ | Works when **BASICO** is installed |
-| Compare & trust | ✅ | Score curation and diff simulations |
-| Export a study bundle | ✅ | Zip SBML, notes, and rerun commands |
-| Safety rules | ✅ | Blocks risky saves in public mode |
-| Ready-made workflows | ✅ | 32 YAML pipelines (8-step demo included) |
-| Recipes | ✅ | 5 packaged studies |
-| How-to skills | ✅ | 16 short guides |
-| Connect to other apps | ✅ | 28 tools via MCP |
+| Capability | Status | Plain English |
+|------------|--------|---------------|
+| Interactive Web Studio | Ready | Point-and-click search, trust scorecards, live charts, and AI chat (`aiui run apps/bio_studio/app.py`) |
+| Find & rank models | Ready | Search curated BioModels.org entries in seconds |
+| Read model structure | Ready | Summarise SBML species, reactions, annotations, and Mermaid pathway maps |
+| Simulate & perturb | Optional extra | Full ODE simulations, perturbations, parameter scans, and steady states via **BASICO/COPASI** |
+| Compare & trust | Ready | 0–100 Trust Score (Grade A–D), structural diff, and trajectory RMSE/AUC comparison |
+| Export study bundle | Ready | Self-contained SBML, metadata, COMBINE archive, `commands.sh`, and SHA-256 checksums |
+| Safety policies | Ready | `bio-public` (read-only) and `bio-lab` (full export) with git-repo protection |
+| Ready-made workflows | Ready | 32 validated YAML pipelines + 5 recipes + 16 agent skills |
+| Connect to Cursor / Claude | Ready | 28 BioModels tools exposed via MCP (`praisonai-bio-mcp`) |
 
-!!! tip "One model to try"
-    **BIOMD0000000206** — yeast glycolysis. Used in examples, cookbooks, and benchmarks.
-
----
+<Tip title="One model to try first">
+**BIOMD0000000206** (*Wolf 2000 — Yeast Glycolytic Oscillations*) is manually curated (Trust Score **100/100 · Grade A**) and simulates in under 1 second.
+</Tip>
 
 ## Which path should I take?
 
-=== "Quick lookup (no chat)"
+<Tabs>
+<Tab title="Point-and-click Web Studio">
+**Best when:** you prefer a clean visual interface instead of editing scripts.
 
-**Best when:** you know what you want (search, one model ID, trust check).
+1. Install: `pip install "praisonai-bio[simulation,ui]"`
+2. Launch: `aiui run apps/bio_studio/app.py`
+3. Use **Explorer**, **Model Inspector**, **Simulate & Perturb**, **Repro Bundle**, and **Chat**.
 
-1. [Install](install.md) → `pip install -e src/praisonai-bio`
-2. Pick a [quick task](quick-tasks.md) — copy, paste, run
-3. Start with `examples/small/01_search.py`
+Works **without** an OpenAI key (and upgrades Chat automatically if you add one).
+</Tab>
+<Tab title="Quick Python lookup (no AI)">
+**Best when:** you know the pathway or model ID and want instant JSON output.
 
-**Needs internet** to BioModels.org. No OpenAI key.
+1. Install: `pip install praisonai-bio`
+2. Pick a [quick task](quick-tasks.md) — copy, paste, run.
+3. Start with `examples/small/01_search.py`.
 
-=== "Ask an AI agent"
-
-**Best when:** your question is open-ended (“models for p53 under DNA damage?”).
+Needs internet access to BioModels.org. No OpenAI key required.
+</Tab>
+<Tab title="Ask an AI agent">
+**Best when:** your question is open-ended (*"Which curated models study p53 oscillations under DNA damage?"*).
 
 1. Install + set `OPENAI_API_KEY`
-2. Run `examples/big/01_find_models.py`
-3. Or: `praisonai workflow run workflows/discovery/biomodels_discovery_pipeline.yaml`
-
-=== "Full automated study"
-
-**Best when:** you want discovery → check → simulate → report in one go.
+2. Run `python examples/big/01_find_models.py`
+3. Or run: `praisonai workflow run workflows/discovery/biomodels_discovery_pipeline.yaml`
+</Tab>
+<Tab title="Full automated study">
+**Best when:** you want discovery → validation → approval → simulation → perturbation → comparison → repro bundle in one pipeline.
 
 ```bash
 praisonai workflow run workflows/cookbooks/full_platform_pipeline.yaml
 ```
 
-Eight steps: find → inspect → map → **you approve** → simulate → perturb → compare → export.
-
-=== "Packaged recipe"
-
-**Best when:** you repeat the same study type.
-
-```bash
-export PRAISONAI_RECIPE_PATH=recipes/bio
-praisonai recipe run biomodels-discovery
-```
-
-See [Recipes](recipes.md) for all five.
-
----
+Eight steps with an interactive human approval checkpoint before simulations run.
+</Tab>
+</Tabs>
 
 ## Do I need BASICO?
 
-Answer three quick questions:
+<AccordionGroup>
+<Accordion title="Will you run ODE time-course simulations or parameter perturbations?" defaultOpen>
+**Yes** → install simulation support:
+```bash
+pip install "praisonai-bio[simulation]"
+```
+**No** → model discovery, trust scorecards, SBML validation, pathway graphs, and metadata comparisons all work without BASICO.
+</Accordion>
+<Accordion title="Will you only search, inspect, and compare SBML models?">
+**Yes** → no BASICO needed. Use the **Explorer** and **Model Inspector** pages in the Studio, or `examples/small/01`–`04` and `10`.
+</Accordion>
+<Accordion title="Will you use Jupyter notebooks?">
+Notebooks **01–02** work without BASICO. Notebooks **03–04** require `pip install "praisonai-bio[simulation]"` and internet access.
+</Accordion>
+</AccordionGroup>
 
-??? question "Will you run time-course simulations on your machine?"
-    **Yes** → install simulation extras:
-    ```bash
-    pip install -e "src/praisonai-bio[simulation]"
-    ```
-    **No** → discovery, trust scores, SBML maps, and workflows still work.
+## What does the Trust Score mean?
 
-??? question "Will you only search and read models?"
-    **Yes** → no BASICO needed. Use small examples 01–04 and 10.
+<AccordionGroup>
+<Accordion title="How the 0–100 score and A–D grade work" defaultOpen>
+`trust_scorecard` inspects live BioModels metadata and awards points for:
+- **+40** Manually curated on BioModels (`CURATED`)
+- **+25** Linked peer-reviewed publication (PubMed / DOI)
+- **+15** Author or curator attribution metadata
+- **+10** Named model entry
+- **+10** Formal SBML / modelling approach metadata
 
-??? question "Will you use Jupyter notebooks?"
-    Notebooks **01–02** work without BASICO. **03–04** need BASICO + network.
+Grades: **A** (85–100), **B** (65–84), **C** (40–64), **D** (0–39).
+</Accordion>
+<Accordion title="Curated vs non-curated models">
+**Manually curated** entries have been verified by BioModels curators against the original published paper. Always prefer **Grade A / Curated** models for research and publication.
+</Accordion>
+<Accordion title="Human approval gates (HITL)">
+Multi-step workflows pause before expensive parameter scans or perturbations so a scientist can inspect assumptions first. Set `PRAISONAI_REQUIRE_APPROVAL=1` to enforce this in code too.
+</Accordion>
+</AccordionGroup>
 
----
-
-## What does the trust score mean?
-
-??? info "Curated vs non-curated"
-    **Curated** = manually checked on BioModels. Prefer these for publications.  
-    **Non-curated** = use with extra caution.
-
-??? info "Trust scorecard (tool)"
-    Run `examples/small/03_trust_score.py` — returns curation status, publication links, and flags.
-
-??? info "Human approval step"
-    Full workflows pause before simulation so you can reject bad assumptions. Look for **approve** steps in YAML.
-
----
-
-## Your first glycolysis study (5 steps)
+## Your first glycolysis study in 5 steps
 
 ```mermaid
-graph LR
-  A[Search] --> B[Trust check]
-  B --> C[SBML map]
-  C --> D[Simulate]
-  D --> E[Export bundle]
-  classDef step fill:#8B0000,color:#fff
-  class A,B,C,D,E step
+flowchart LR
+  A["1. Search"] --> B["2. Trust check"]
+  B --> C["3. SBML map"]
+  C --> D["4. Simulate & perturb"]
+  D --> E["5. Export bundle"]
 ```
 
-| Step | You do | Command / workflow |
-|------|--------|-------------------|
-| 1 | Search | `python examples/small/01_search.py` |
-| 2 | Trust | `python examples/small/03_trust_score.py` |
-| 3 | Map | `python examples/small/10_sbml_graph.py` |
-| 4 | Simulate | `python examples/small/05_simulate.py` *(BASICO)* |
-| 5 | Export | `python examples/small/09_repro_export.py` |
+<Steps>
+<Step title="Search curated glycolysis models">
+`python examples/small/01_search.py` (or **Explorer** in PraisonAIBio Studio)
+</Step>
+<Step title="Check trustworthiness">
+`python examples/small/03_trust_score.py` (or **Model Inspector**)
+</Step>
+<Step title="Build the SBML reaction map">
+`python examples/small/10_sbml_graph.py`
+</Step>
+<Step title="Run baseline and perturbed simulations">
+`python examples/small/05_simulate.py` and `python examples/small/06_perturb.py` *(requires `[simulation]`)*
+</Step>
+<Step title="Export an auditable reproducibility bundle">
+`python examples/small/09_repro_export.py` (or **Repro Bundle** in Studio)
+</Step>
+</Steps>
 
-Or one workflow: `workflows/cookbooks/glycolysis_demo.yaml`
+## Troubleshooting
 
----
-
-## Feature checklist (test results)
-
-<details markdown="1">
-<summary><strong>Search & discovery</strong> — ✅ Works</summary>
-
-- Search BioModels by keyword  
-- Rank and filter curated models  
-- Advanced field search  
-
-**Try:** [Quick task 1](quick-tasks.md#task-1-find-models)
-</details>
-
-<details markdown="1">
-<summary><strong>SBML & reaction maps</strong> — ✅ Works</summary>
-
-- Summarise model contents  
-- Validate SBML structure  
-- Build reaction graph (local or download PNG/SVG)  
-
-**Try:** `examples/small/04_validate_sbml.py`, `10_sbml_graph.py`
-</details>
-
-<details markdown="1">
-<summary><strong>Simulation</strong> — ⚠️ Needs BASICO</summary>
-
-- Baseline time-course  
-- Parameter perturbation  
-- SED-ML-aware runs (when SED-ML file exists)  
-
-**Install:** `pip install -e "src/praisonai-bio[simulation]"`  
-**Try:** `examples/small/05_simulate.py`
-</details>
-
-<details markdown="1">
-<summary><strong>Compare & trust</strong> — ✅ Works</summary>
-
-- Compare two models (metadata + structure)  
-- Compare two simulation runs (RMSE-style metrics)  
-- Trust scorecards  
-
-**Try:** `examples/small/07_compare_models.py`, `08_compare_sims.py` *(08 works offline)*
-</details>
-
-<details markdown="1">
-<summary><strong>Export & reproducibility</strong> — ✅ Works</summary>
-
-- Repro bundle with checksums and rerun script  
-- COMBINE archive when BioModels provides it  
-
-**Try:** `examples/small/09_repro_export.py`
-</details>
-
-<details markdown="1">
-<summary><strong>Safety & policies</strong> — ✅ Works</summary>
-
-| Mode | You can… |
-|------|----------|
-| `bio-public` | Search and read — no saving |
-| `bio-lab` | Simulate, perturb, export |
-
-Set: `export PRAISONAI_POLICY_PACK=bio-public`
-</details>
-
-<details markdown="1">
-<summary><strong>Workflows & recipes</strong> — ✅ Works</summary>
-
-- **32** workflow files validated  
-- **8-step** full platform pipeline  
-- **5** recipes (`biomodels-discovery`, `research`, `simulate`, `perturb`, `report`)  
-
-[Workflows guide](concepts/workflows.md) · [Recipes](recipes.md)
-</details>
-
-<details markdown="1">
-<summary><strong>Skills (16 guides)</strong> — ✅ Works</summary>
-
-Short how-tos for agents — search, simulate, orchestrate, repro, and more.  
-[Full skills list](skills.md)
-</details>
-
-<details markdown="1">
-<summary><strong>Benchmarks & quality</strong> — ✅ Works</summary>
-
-- 10 Talk2BioModels-style routing checks — pass  
-- Simulation accuracy check — pass  
-- 51 automated unit checks — pass  
-
-*(For developers: `python benchmarks/run_all.py`)*
-</details>
-
----
-
-## Something failed?
-
-??? failure "Install errors"
-    Use GitHub install until PyPI publish:
-    ```bash
-    git clone https://github.com/MervinPraison/PraisonAIBio.git
-    cd PraisonAIBio && pip install -e "src/praisonai-bio[dev]"
-    ```
-
-??? failure "Network / BioModels"
-    Check internet and `https://www.biomodels.org`. Optional: `BIOMODELS_BASE_URL`.
-
-??? failure "Simulation failed"
-    Install BASICO: `pip install -e "src/praisonai-bio[simulation]"`.  
-    Confirm model ID (try **BIOMD0000000206**).
-
-??? failure "Agent / workflow errors"
-    Run `import praisonai_bio` first. Set `OPENAI_API_KEY` for LLM steps.  
-    Install wrapper: `pip install praisonai`.
-
-??? failure "Permission / save blocked"
-    Switch policy: `export PRAISONAI_POLICY_PACK=bio-lab` for export and save tools.
-
----
-
-## Talk2BioModels & ClawBio
-
-| Tool | Role |
-|------|------|
-| [vs Talk2BioModels](concepts/vs-t2b.md) | Same 11 core tools + discovery extras |
-| [vs ClawBio](concepts/vs-clawbio.md) | ClawBio = genomics; PraisonAIBio = mechanistic models — use together |
-
----
+<AccordionGroup>
+<Accordion title="Simulation failed or 'Install simulation support'">
+Install BASICO:
+```bash
+pip install "praisonai-bio[simulation]"
+praisonai-bio doctor
+```
+Confirm the model ID is valid (try `BIOMD0000000206`).
+</Accordion>
+<Accordion title="BioModels network timeout or offline lab machine">
+PraisonAIBio retries transient BioModels 429/5xx errors automatically. To test offline without network access, pass a local SBML file such as `demo_data/sbml/BIOMD0000000206.xml`, or set `BIOMODELS_BASE_URL` to a local mirror.
+</Accordion>
+<Accordion title="Agent or workflow cannot find tools">
+Make sure `import praisonai_bio` runs in the session before launching a workflow, and set `OPENAI_API_KEY` for LLM steps. Install the CLI wrapper with `pip install praisonai`.
+</Accordion>
+<Accordion title="Save or export blocked by policy">
+Switch from public read-only mode to lab mode:
+```bash
+export PRAISONAI_POLICY_PACK=bio-lab
+```
+Note: `repro_export` also refuses to overwrite a git repository root directly — omit `output_dir` to write safely to `~/.praisonai/biomodels-runs/`.
+</Accordion>
+</AccordionGroup>
 
 ## Next steps
 
-- [Quick tasks](quick-tasks.md) — copy-paste commands  
-- [For researchers](for-researchers.md) — study flow diagram  
-- [Tools at a glance](tools-at-a-glance.md) — what each tool does in plain English  
-- [Notebooks](examples/notebooks/index.md) — interactive Jupyter path  
+<CardGroup cols={2}>
+<Card title="Interactive Studio" icon="sparkles" href="interactive-ui.md">
+Open the browser workbench now.
+</Card>
+<Card title="Quick Tasks" icon="zap" href="quick-tasks.md">
+Copy-paste commands for every common operation.
+</Card>
+<Card title="Tools at a Glance" icon="wrench" href="tools-at-a-glance.md">
+Plain-English summary of all 28 BioModels tools.
+</Card>
+<Card title="Notebooks" icon="book-open" href="examples/notebooks/index.md">
+Run guided Jupyter notebooks step by step.
+</Card>
+</CardGroup>

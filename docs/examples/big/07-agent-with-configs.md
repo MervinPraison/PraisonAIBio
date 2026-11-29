@@ -1,32 +1,48 @@
-# Example — Agent with presets + skills
-
-**Category:** Big (AI agent) · **Script:** [`examples/big/07_agent_with_configs.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/07_agent_with_configs.py)
-
-Discovery preset, policy guardrails, and bio skills on one agent.
-
 ---
+title: "07 — Agent with presets and skills"
+description: "Use `DISCOVERY_AGENT` preset (memory, guardrails, execution) with `skills/`."
+---
+
+# Example — 07 — Agent with presets and skills
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/07_agent_with_configs.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/07_agent_with_configs.py)
+
+Use `DISCOVERY_AGENT` preset (memory, guardrails, execution) with `skills/`.
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 export OPENAI_API_KEY=sk-...
 python examples/big/07_agent_with_configs.py
 ```
 
-**Needs:** Internet + OpenAI API key.
+## Example code
 
----
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+
+from praisonai_bio.config.presets import DISCOVERY_AGENT
+from praisonai_bio.skills.bridge import skills_config_kwargs
+
+agent = Agent(
+    model="gpt-4o-mini",
+    toolsets=["biomodels-readonly"],
+    **DISCOVERY_AGENT,
+    **skills_config_kwargs(),
+)
+print(agent.start("Search BioModels for curated glycolysis models and name one ID."))
+```
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/big/07-agent-with-configs/output.txt"
-    ```
+```text
+- **Model ID**: [BIOMD0000000428](https://www.biomodels.org/BIOMD0000000428)
+```
 
 ---
 
-[← All examples](../index.md)
+[← Agent examples](index.md) · [← All examples](../index.md)

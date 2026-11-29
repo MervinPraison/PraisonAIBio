@@ -1,9 +1,30 @@
 name: Release
 
+# Publishes praisonai-bio (canonical).
+# aibio / bioai meta-packages are built optionally — see docs/PYPI_NAMES.md
+# (aibio blocked by albi0 similarity; bioai held by abandoned 0.0.0.1).
+
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and twine-check only (no upload)"
+        required: false
+        default: false
+        type: boolean
+      publish_aibio:
+        description: "Also publish aibio (only after PyPI similarity exception)"
+        required: false
+        default: false
+        type: boolean
+      publish_bioai:
+        description: "Also publish bioai (only after name transfer)"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   publish:
@@ -22,17 +43,48 @@ jobs:
       - name: Install build tools
         run: python -m pip install --upgrade pip build twine
 
-      - name: Build package
+      - name: Build praisonai-bio
         working-directory: src/praisonai-bio
         run: python -m build
 
-      - name: Twine check
+      - name: Twine check praisonai-bio
         working-directory: src/praisonai-bio
         run: twine check dist/*
 
-      - name: Publish to PyPI
+      - name: Publish praisonai-bio
+        if: ${{ github.event_name == 'push' || inputs.dry_run != true }}
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
         working-directory: src/praisonai-bio
         run: twine upload dist/*
+
+      - name: Build aibio
+        if: ${{ inputs.publish_aibio == true }}
+        working-directory: src/aibio
+        run: python -m build
+
+      - name: Publish aibio
+        if: ${{ inputs.publish_aibio == true && (github.event_name == 'push' || inputs.dry_run != true) }}
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        working-directory: src/aibio
+        run: |
+          twine check dist/*
+          twine upload dist/*
+
+      - name: Build bioai
+        if: ${{ inputs.publish_bioai == true }}
+        working-directory: src/bioai
+        run: python -m build
+
+      - name: Publish bioai
+        if: ${{ inputs.publish_bioai == true && (github.event_name == 'push' || inputs.dry_run != true) }}
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        working-directory: src/bioai
+        run: |
+          twine check dist/*
+          twine upload dist/*

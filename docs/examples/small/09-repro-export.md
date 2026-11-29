@@ -1,32 +1,63 @@
-# Example — Repro export
-
-**Category:** Small (no AI) · **Script:** [`examples/small/09_repro_export.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/09_repro_export.py)
-**Minimal (2 lines):** [`examples/minimal/export.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/minimal/export.py)
-
-Export repro bundle to `/tmp/glycolysis_bundle`.
-
 ---
+title: "09 — Reproducibility bundle export"
+description: "Export SBML, metadata, COMBINE archive, commands, and SHA-256 checksums."
+---
+
+# Example — 09 — Reproducibility bundle export
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/09_repro_export.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/09_repro_export.py)
+
+Export SBML, metadata, COMBINE archive, commands, and SHA-256 checksums.
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 python examples/small/09_repro_export.py
 ```
 
-**Needs:** Internet.
+## Example code
 
----
+<Tabs>
+<Tab title="Full script (examples/small/09_repro_export.py)">
+
+```python
+import praisonai_bio
+print(praisonai_bio.repro_export.run(model_id="BIOMD0000000206", output_dir="/tmp/glycolysis_bundle", run_id="demo"))
+```
+
+</Tab>
+<Tab title="Minimal (examples/minimal/export.py)">
+
+```python
+import praisonai_bio
+print(praisonai_bio.repro_export.run(model_id="BIOMD0000000206", output_dir="/tmp/glycolysis_bundle", run_id="demo"))
+```
+
+</Tab>
+</Tabs>
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/small/09-repro-export/output.txt"
-    ```
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "bundle_dir": "/private/tmp/glycolysis_bundle",
+  "files": [
+    "BIOMD0000000206_combine.zip",
+    "README.md",
+    "checksums.sha256",
+    "combine_manifest.json",
+    "commands.sh",
+    "metadata.json",
+    "model.sbml"
+  ],
+  "session_dir": "/Users/praison/.praisonai/biomodels-runs/demo"
+}
+```
 
 ---
 
-[← All examples](../index.md)
+[← Small examples](index.md) · [← All examples](../index.md)

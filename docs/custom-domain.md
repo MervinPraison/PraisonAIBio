@@ -35,7 +35,7 @@ The `docs` workflow builds MkDocs and pushes to `gh-pages` via `peaceiris/action
 ## 3. Repo files (already configured)
 
 - `docs/CNAME` → copied into `site/` on build
-- `mkdocs.yml` → `site_url: https://bio.praison.ai/`
+- `aiui.yaml` → `seo.siteUrl: "https://bio.praison.ai"`
 - `.github/workflows/docs.yml` → deploy with custom domain
 
 ---
@@ -58,4 +58,4 @@ curl -I https://bio.praison.ai
 | DNS not verified | Wait; confirm CNAME points to `mervinpraison.github.io` |
 | Certificate pending | Disable/re-enable Enforce HTTPS after DNS is green |
 | Wrong content / old Jekyll theme | Pages source must be **`gh-pages` / (root)**, not `main`. Rebuild: `gh api --method POST repos/MervinPraison/PraisonAIBio/pages/builds` |
-| Design not updating after push | Confirm `docs` workflow succeeded and `gh-pages` has MkDocs HTML (`mkdocs-` in page source) |
+| Design not updating after push | Confirm `docs` workflow succeeded and `gh-pages` has PraisonAIUI output (`aiui-manifest.json` present) |

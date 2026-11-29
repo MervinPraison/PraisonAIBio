@@ -16,7 +16,7 @@ Toolsets are named bundles of tools for agents and YAML workflows.
 | `sysbio-core` | Discovery + basic simulation |
 | `simulation` | Run models (needs BASICO) |
 | `reporting` | Compare and report |
-| `sysbio-full` | All 21 tools |
+| `sysbio-full` | All 28 tools |
 | `sysbio-orchestrator` | Multi-step discovery agent |
 | `sysbio-safe` | Read-only, no writes or simulation |
 | `repro` | Reproducibility bundles |

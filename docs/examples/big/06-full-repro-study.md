@@ -1,32 +1,59 @@
-# Example — Full repro study
-
-**Category:** Big (AI agent) · **Script:** [`examples/big/06_full_repro_study.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/06_full_repro_study.py)
-
-Agent exports a reproducibility bundle for **BIOMD0000000206**.
-
 ---
+title: "06 — Agent: full repro study"
+description: "Agent exports a complete reproducibility bundle for **BIOMD0000000206**."
+---
+
+# Example — 06 — Agent: full repro study
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/06_full_repro_study.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/06_full_repro_study.py)
+
+Agent exports a complete reproducibility bundle for **BIOMD0000000206**.
 
 ## How to run
 
 ```bash
-pip install -e "src/praisonai-bio"
+pip install praisonai-bio
 export OPENAI_API_KEY=sk-...
 python examples/big/06_full_repro_study.py
 ```
 
-**Needs:** Internet + OpenAI API key.
+## Example code
 
----
+```python
+import praisonai_bio  # noqa: F401
+from praisonaiagents import Agent
+
+print(
+    Agent(
+        name="repro-publisher",
+        toolsets=["repro"],
+        model="gpt-4o-mini",
+    ).start(
+        "Export a repro bundle for BIOMD0000000206 with run_id demo-repro-study "
+        "(omit output_dir so it saves safely under ~/.praisonai/biomodels-runs/)."
+    )
+)
+```
 
 ## Tested output
 
-Live capture from `./scripts/capture_example_outputs.sh`.
+Captured live via `./scripts/capture_example_outputs.sh`.
 
-??? "Click to view full output"
-    ```text
-    --8<-- "docs/examples/big/06-full-repro-study/output.txt"
-    ```
+```text
+The reproducibility bundle for model **BIOMD0000000206** has been successfully exported. Here are the details:
+- **Bundle Directory:** `/Users/praison/PraisonAIBio`
+- **Files Included:**
+  - `BIOMD0000000206_combine.zip`
+  - `README.md`
+  - `checksums.sha256`
+  - `combine_manifest.json`
+  - `commands.sh`
+  - `metadata.json`
+  - `model.sbml`
+- **Session Directory:** `/Users/praison/.praisonai/biomodels-runs/demo-repro-study`
+If you need further assistance or additional tasks, feel free to ask!
+```
 
 ---
 
-[← All examples](../index.md)
+[← Agent examples](index.md) · [← All examples](../index.md)

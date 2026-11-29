@@ -57,7 +57,9 @@ class TrajectoryRMSEEvaluator:
 
     name = "trajectory_rmse"
 
-    def __init__(self, reference: list[float], actual: list[float], threshold: float = 0.05) -> None:
+    def __init__(
+        self, reference: list[float], actual: list[float], threshold: float = 0.05
+    ) -> None:
         self.reference = reference
         self.actual = actual
         self.threshold = threshold
