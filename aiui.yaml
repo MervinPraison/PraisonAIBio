@@ -13,144 +13,180 @@ site:
 seo:
   siteUrl: "https://bio.praison.ai"
   titleTemplate: "%s | %s"
-  defaultImage: "/assets/favicon.svg"
   robots:
     index: true
     follow: true
-
+  siteType: content
+  ogImages: true
+  twitter:
+    handle: '@MervinPraison'
+  contentSignals:
+    search: true
+    aiInput: true
+    aiTrain: true
+  organization:
+    name: PraisonAI
+    url: https://praison.ai
+    description: Open-source AI agents and interactive studio for systems biology — BioModels.org discovery, SBML analysis, BASICO simulation, and reproducibility.
+    logo: /og/docs/index.png
+    email: contact@praison.com
+    contactUrl: https://github.com/MervinPraison/PraisonAIBio/issues
+    address:
+      addressCountry: GB
+    sameAs:
+    - https://github.com/MervinPraison/PraisonAIBio
+    - https://pypi.org/project/praisonai-bio/
+    - https://x.com/MervinPraison
+    - https://youtube.com/@MervinPraison
 navigation:
   tabs:
-    - tab: "Get Started"
-      groups:
-        - group: "Start Here"
-          icon: rocket
-          pages:
-            - index
-            - get-started/index
-            - install
-            - interactive-ui
-            - interactive-guide
-        - group: "For Lab Scientists"
-          icon: microscope
-          pages:
-            - for-researchers
-            - quick-tasks
-            - faq
-    - tab: "Examples"
-      groups:
-        - group: "Overview"
-          icon: book-open
-          pages:
-            - examples/index
-            - examples/minimal/index
-            - examples/notebooks/index
-        - group: "Direct Tools (No AI)"
-          icon: wrench
-          pages:
-            - examples/small/index
-            - examples/small/01-search
-            - examples/small/02-model-info
-            - examples/small/03-trust-score
-            - examples/small/04-validate-sbml
-            - examples/small/05-simulate
-            - examples/small/06-perturb
-            - examples/small/07-compare-models
-            - examples/small/08-compare-sims
-            - examples/small/09-repro-export
-            - examples/small/10-sbml-graph
-        - group: "AI Agents"
-          icon: bot
-          pages:
-            - examples/big/index
-            - examples/big/01-find-models
-            - examples/big/02-summarise-model
-            - examples/big/03-discovery-study
-            - examples/big/04-glycolysis-demo
-            - examples/big/05-perturb-compare
-            - examples/big/06-full-repro-study
-            - examples/big/07-agent-with-configs
-    - tab: "Tools & CLI"
-      groups:
-        - group: "BioModels Tools"
-          icon: flask-conical
-          pages:
-            - tools-at-a-glance
-            - tools-reference
-            - toolsets
-            - skills
-        - group: "CLI & MCP"
-          icon: terminal
-          pages:
-            - cli
-            - concepts/mcp
-    - tab: "Workflows"
-      groups:
-        - group: "Multi-Agent Pipelines"
-          icon: git-branch
-          pages:
-            - concepts/workflows
-            - concepts/scientist-workflow
-            - recipes
-    - tab: "Concepts"
-      groups:
-        - group: "Architecture & Safety"
-          icon: shield-check
-          pages:
-            - concepts/praisonai-backbone
-            - concepts/policy
-            - concepts/hitl
-            - concepts/session
-            - concepts/graph
-        - group: "Comparisons"
-          icon: scale
-          pages:
-            - concepts/vs-t2b
-            - concepts/vs-clawbio
-    - tab: "Development"
-      groups:
-        - group: "Maintainers"
-          icon: code
-          pages:
-            - development
-            - plan-validation
-            - custom-domain
+  - tab: "Get Started"
+    groups:
+    - group: "Start Here"
+      icon: rocket
+      pages:
+      - index
+      - get-started/index
+      - install
+      - interactive-ui
+      - interactive-guide
+    - group: "For Lab Scientists"
+      icon: microscope
+      pages:
+      - for-researchers
+      - quick-tasks
+      - faq
+  - tab: "Examples"
+    groups:
+    - group: "Overview"
+      icon: book-open
+      pages:
+      - examples/index
+      - examples/minimal/index
+      - examples/notebooks/index
+    - group: "Direct Tools (No AI)"
+      icon: wrench
+      pages:
+      - examples/small/index
+      - examples/small/01-search
+      - examples/small/02-model-info
+      - examples/small/03-trust-score
+      - examples/small/04-validate-sbml
+      - examples/small/05-simulate
+      - examples/small/06-perturb
+      - examples/small/07-compare-models
+      - examples/small/08-compare-sims
+      - examples/small/09-repro-export
+      - examples/small/10-sbml-graph
+    - group: "AI Agents"
+      icon: bot
+      pages:
+      - examples/big/index
+      - examples/big/01-find-models
+      - examples/big/02-summarise-model
+      - examples/big/03-discovery-study
+      - examples/big/04-glycolysis-demo
+      - examples/big/05-perturb-compare
+      - examples/big/06-full-repro-study
+      - examples/big/07-agent-with-configs
+  - tab: "Tools & CLI"
+    groups:
+    - group: "BioModels Tools"
+      icon: flask-conical
+      pages:
+      - tools-at-a-glance
+      - tools-reference
+      - toolsets
+      - skills
+    - group: "CLI & MCP"
+      icon: terminal
+      pages:
+      - cli
+      - concepts/mcp
+  - tab: "Workflows"
+    groups:
+    - group: "Multi-Agent Pipelines"
+      icon: git-branch
+      pages:
+      - concepts/workflows
+      - concepts/scientist-workflow
+      - recipes
+  - tab: "Concepts"
+    groups:
+    - group: "Architecture & Safety"
+      icon: shield-check
+      pages:
+      - concepts/praisonai-backbone
+      - concepts/policy
+      - concepts/hitl
+      - concepts/session
+      - concepts/graph
+    - group: "Comparisons"
+      icon: scale
+      pages:
+      - concepts/vs-t2b
+      - concepts/vs-clawbio
+  - tab: "Development"
+    groups:
+    - group: "Maintainers"
+      icon: code
+      pages:
+      - development
+      - plan-validation
+      - custom-domain
 
+    - group: Info
+      icon: info
+      pages:
+      - about
+      - contact
+      - privacy
 navbar:
   primary:
     type: "button"
     label: "Get Started"
     href: "/docs/get-started/index"
   links:
-    - label: "Interactive Studio"
-      href: "/docs/interactive-ui"
-    - label: "BioModels.org"
-      href: "https://www.biomodels.org"
-    - label: "GitHub"
-      href: "https://github.com/MervinPraison/PraisonAIBio"
+  - label: "Interactive Studio"
+    href: "/docs/interactive-ui"
+  - label: "BioModels.org"
+    href: "https://www.biomodels.org"
+  - label: "GitHub"
+    href: "https://github.com/MervinPraison/PraisonAIBio"
 
 footer:
   socials:
     github: "https://github.com/MervinPraison/PraisonAIBio"
   links:
-    - header: "PraisonAIBio"
-      items:
-        - label: "Get Started"
-          href: "/docs/get-started/index"
-        - label: "Interactive Studio"
-          href: "/docs/interactive-ui"
-        - label: "Tools Reference"
-          href: "/docs/tools-reference"
-        - label: "PyPI (praisonai-bio)"
-          href: "https://pypi.org/project/praisonai-bio/"
-    - header: "Ecosystem"
-      items:
-        - label: "PraisonAI"
-          href: "https://github.com/MervinPraison/PraisonAI"
-        - label: "PraisonAIUI"
-          href: "https://ui.praison.ai"
-        - label: "BioModels.org"
-          href: "https://www.biomodels.org"
+  - header: "PraisonAIBio"
+    items:
+    - label: "Get Started"
+      href: "/docs/get-started/index"
+    - label: "Interactive Studio"
+      href: "/docs/interactive-ui"
+    - label: "Tools Reference"
+      href: "/docs/tools-reference"
+    - label: "PyPI (praisonai-bio)"
+      href: "https://pypi.org/project/praisonai-bio/"
+  - header: "Ecosystem"
+    items:
+    - label: "PraisonAI"
+      href: "https://github.com/MervinPraison/PraisonAI"
+    - label: "PraisonAIUI"
+      href: "https://ui.praison.ai"
+    - label: "BioModels.org"
+      href: "https://www.biomodels.org"
 
+  - header: Project
+    items:
+    - label: About
+      href: /docs/about
+    - label: Contact
+      href: /docs/contact
+    - label: Privacy Policy
+      href: /docs/privacy
+    - label: GitHub
+      href: https://github.com/MervinPraison/PraisonAIBio
 search:
   enabled: true
 
@@ -163,12 +199,12 @@ content:
     feedback:
       issues: "https://github.com/MervinPraison/PraisonAIBio/issues/new"
     include:
-      - "**/*.md"
+    - "**/*.md"
     exclude:
-      - "PYPI_NAMES.md"
-      - "theme-options.md"
-      - "examples.md"
-      - "get-started.md"
+    - "PYPI_NAMES.md"
+    - "theme-options.md"
+    - "examples.md"
+    - "get-started.md"
     nav:
       mode: manual
 
@@ -176,10 +212,10 @@ templates:
   docs:
     layout: "ThreeColumnLayout"
     slots:
-      header: { ref: "header_main" }
-      left: { ref: "sidebar_docs" }
-      main: { type: "DocContent" }
-      footer: { ref: "footer_main" }
+      header: {ref: "header_main"}
+      left: {ref: "sidebar_docs"}
+      main: {type: "DocContent"}
+      footer: {ref: "footer_main"}
 
 components:
   header_main:
@@ -198,5 +234,12 @@ components:
       source: "docs-nav"
 
 routes:
-  - match: "/docs/**"
-    template: "docs"
+- match: "/docs/**"
+  template: "docs"
+redirects:
+- source: /about
+  destination: /docs/about
+- source: /contact
+  destination: /docs/contact
+- source: /privacy
+  destination: /docs/privacy
