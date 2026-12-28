@@ -66,3 +66,9 @@ These models are manually curated, which ensures a higher level of reliability a
 ---
 
 [← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
+- [02 — Agent: summarise model](https://bio.praison.ai/docs/examples/big/summarise-model.md)
+- [04 — Agent: full glycolysis demo](https://bio.praison.ai/docs/examples/big/glycolysis-demo.md)

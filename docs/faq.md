@@ -52,6 +52,6 @@ ClawBio is genomics skills. PraisonAIBio is **BioModels / SBML simulation**.
 
 ## Related pages
 
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
 - [PraisonAIBio vs Talk2BioModels](https://bio.praison.ai/docs/concepts/vs-t2b.md)
+- [05 — Simulate model](https://bio.praison.ai/docs/examples/small/simulate.md)
 - [PraisonAIBio vs ClawBio](https://bio.praison.ai/docs/concepts/vs-clawbio.md)

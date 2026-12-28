@@ -82,6 +82,6 @@ See [For researchers](https://bio.praison.ai/docs/for-researchers.md) and [Recip
 
 ## Related pages
 
-- [Human-in-the-loop (HITL)](https://bio.praison.ai/docs/concepts/hitl.md)
 - [Recipes](https://bio.praison.ai/docs/recipes.md)
+- [Human-in-the-loop (HITL)](https://bio.praison.ai/docs/concepts/hitl.md)
 - [Toolsets](https://bio.praison.ai/docs/toolsets.md)

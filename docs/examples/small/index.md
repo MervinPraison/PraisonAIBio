@@ -31,6 +31,6 @@ Each page includes **example code** (full + minimal tabs) and **tested output** 
 
 ## Related pages
 
+- [Examples](https://bio.praison.ai/docs/examples.md)
 - [Minimal Examples (2 Lines)](https://bio.praison.ai/docs/examples/minimal.md)
-- [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
-- [FAQ](https://bio.praison.ai/docs/faq.md)
+- [01 — Search BioModels](https://bio.praison.ai/docs/examples/small/search.md)

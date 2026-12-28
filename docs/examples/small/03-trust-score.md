@@ -49,3 +49,9 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ---
 
 [← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [02 — Model metadata](https://bio.praison.ai/docs/examples/small/model-info.md)
+- [05 — Simulate model](https://bio.praison.ai/docs/examples/small/simulate.md)
+- [07 — Compare two models](https://bio.praison.ai/docs/examples/small/compare-models.md)

@@ -66,4 +66,4 @@ Details: [Tools at a glance](https://bio.praison.ai/docs/tools-at-a-glance.md) Â
 
 - [Tools at a glance](https://bio.praison.ai/docs/tools-at-a-glance.md)
 - [Workflows](https://bio.praison.ai/docs/concepts/workflows.md)
-- [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
+- [Examples](https://bio.praison.ai/docs/examples.md)

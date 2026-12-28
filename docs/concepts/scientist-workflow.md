@@ -35,5 +35,5 @@ See [For researchers](https://bio.praison.ai/docs/for-researchers.md).
 ## Related pages
 
 - [Development](https://bio.praison.ai/docs/development.md)
-- [Toolsets](https://bio.praison.ai/docs/toolsets.md)
 - [Recipes](https://bio.praison.ai/docs/recipes.md)
+- [Workflows](https://bio.praison.ai/docs/concepts/workflows.md)

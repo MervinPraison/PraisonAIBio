@@ -43,3 +43,9 @@ Let's start with the baseline simulation. I'll set a duration for this simulatio
 ---
 
 [← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [06 — Parameter perturbation](https://bio.praison.ai/docs/examples/small/perturb.md)
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
+- [08 — Compare simulations (offline)](https://bio.praison.ai/docs/examples/small/compare-sims.md)

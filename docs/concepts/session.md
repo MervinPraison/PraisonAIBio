@@ -48,4 +48,4 @@ See [Workflows](https://bio.praison.ai/docs/concepts/workflows.md) and presets i
 
 - [PraisonAI backbone](https://bio.praison.ai/docs/concepts/praisonai-backbone.md)
 - [Human-in-the-loop (HITL)](https://bio.praison.ai/docs/concepts/hitl.md)
-- [Policy](https://bio.praison.ai/docs/concepts/policy.md)
+- [07 — Agent with presets and skills](https://bio.praison.ai/docs/examples/big/agent-with-configs.md)

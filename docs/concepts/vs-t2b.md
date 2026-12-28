@@ -17,4 +17,4 @@ All 11 T2B tools are replicated as PraisonAI `@tool` functions with entry-point 
 
 - [PraisonAIBio vs ClawBio](https://bio.praison.ai/docs/concepts/vs-clawbio.md)
 - [FAQ](https://bio.praison.ai/docs/faq.md)
-- [Tools reference](https://bio.praison.ai/docs/tools-reference.md)
+- [05 — Agent: perturb and compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md)

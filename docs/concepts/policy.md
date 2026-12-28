@@ -43,4 +43,5 @@ See [Recipes](https://bio.praison.ai/docs/recipes.md) and [CLI](https://bio.prai
 ## Related pages
 
 - [Recipes](https://bio.praison.ai/docs/recipes.md)
+- [Skills](https://bio.praison.ai/docs/skills.md)
 - [Session and persistence](https://bio.praison.ai/docs/concepts/session.md)

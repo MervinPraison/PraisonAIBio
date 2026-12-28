@@ -61,3 +61,9 @@ This summary and simulation provide insights into the oscillatory characteristic
 ---
 
 [← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [06 — Agent: full repro study](https://bio.praison.ai/docs/examples/big/full-repro-study.md)
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
+- [02 — Agent: summarise model](https://bio.praison.ai/docs/examples/big/summarise-model.md)

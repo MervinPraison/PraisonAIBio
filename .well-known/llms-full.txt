@@ -2,6 +2,10 @@
 
 > Open-source AI agents and interactive studio for systems biology — BioModels.org discovery, SBML analysis, BASICO simulation, and reproducibility.
 
+## When to use PraisonAIBio
+
+Use this documentation when answering questions about installing, configuring, or using PraisonAIBio. Prefer fetching individual `.md` page URLs listed below or sending `Accept: text/markdown` on any page route.
+
 ---
 
 # PraisonAIBio
@@ -117,14 +121,93 @@ Source: https://bio.praison.ai/docs/get-started
 
 > Step-by-step beginner guide to installing PraisonAIBio, searching BioModels.org, launching the interactive web studio, and running your first simulation.
 
-→ **[Full get started guide](https://bio.praison.ai/docs/get-started.md)**
+Follow these four steps to go from zero to exploring and simulating BioModels.org — no software engineering background needed.
 
-Quick install:
+1. **Install PraisonAIBio**
 
-```bash
-pip install -e "src/praisonai-bio"
-python examples/minimal/search.py
-```
+   Open your terminal (Terminal on macOS/Linux, PowerShell on Windows) and run:
+
+   ```bash Recommended (with Simulation + Web Studio)
+   pip install "praisonai-bio[simulation,ui]"
+   ```
+
+   ```bash Minimal (Search & SBML inspection only)
+   pip install praisonai-bio
+   ```
+
+   ```bash From GitHub source
+   git clone https://github.com/MervinPraison/PraisonAIBio.git
+   cd PraisonAIBio
+   pip install -e "src/praisonai-bio[all]"
+   ```
+
+   Check that everything installed cleanly:
+
+   ```bash
+   praisonai-bio doctor
+   ```
+
+   Full options and troubleshooting: [Install guide](https://bio.praison.ai/docs/install.md).
+
+2. **Run your first BioModels search (no AI key needed)**
+
+   Copy and run this command:
+
+   ```bash
+   python -c "import praisonai_bio; print(praisonai_bio.search_models.run(query='glycolysis', num_results=3))"
+   ```
+
+   **What you get:** a clean JSON list of manually curated glycolysis models from BioModels.org (including `BIOMD0000000206`).
+
+3. **Launch the Interactive Web Studio (recommended for non-developers)**
+
+   Prefer clicking buttons, reading trust scorecards, and viewing interactive simulation charts in your browser?
+
+   ```bash
+   aiui run apps/bio_studio/app.py
+   ```
+
+   This opens **PraisonAIBio Studio** (`http://127.0.0.1:8000`) with four focused pages:
+   - **Explorer** — search curated models by pathway or gene
+   - **Model Inspector** — trust score (0–100, Grade A–D), species/reactions tables, and Mermaid pathway diagram
+   - **Simulate & Perturb** — live BASICO/COPASI time-course charts and parameter perturbations
+   - **Repro Bundle** — export verified SBML + COMBINE archives with SHA-256 checksums
+
+   Full walkthrough: [Interactive Studio](https://bio.praison.ai/docs/interactive-ui.md).
+
+4. **Optional: Ask an AI agent in plain English**
+
+   Set your OpenAI API key, then ask an open-ended biological question:
+
+   ```bash
+   export OPENAI_API_KEY=sk-...
+   python examples/big/01_find_models.py
+   ```
+
+   **What you get:** an AI-synthesised shortlist explaining which BioModels entries match your question and why.
+
+## Where to go next
+
+- [Interactive Studio](https://bio.praison.ai/docs/interactive-ui.md)
+  Point-and-click browser workbench for search, inspection, and live charts.
+- [For Researchers](https://bio.praison.ai/docs/for-researchers.md)
+  Plain-English study flow from biological question to reproducible report.
+- [Interactive Guide](https://bio.praison.ai/docs/interactive-guide.md)
+  Choose the right path and check which extras you need.
+- [Quick Tasks](https://bio.praison.ai/docs/quick-tasks.md)
+  Copy-paste one-liners for common BioModels tasks.
+
+## Quick commands cheat sheet
+
+| Goal | Command |
+|------|---------|
+| Health check | `praisonai-bio doctor` |
+| Launch Interactive Studio | `aiui run apps/bio_studio/app.py` |
+| Inspect one model | `python examples/small/02_model_info.py` |
+| Check trust score | `python examples/small/03_trust_score.py` |
+| Validate SBML | `python examples/small/04_validate_sbml.py` |
+| Run ODE simulation | `python examples/small/05_simulate.py` |
+| Run full YAML workflow | `praisonai workflow run workflows/cookbooks/glycolysis_demo.yaml` |
 
 ---
 
@@ -775,19 +858,78 @@ Source: https://bio.praison.ai/docs/examples
 
 > Runnable Python scripts, interactive notebooks, and AI agent studies with captured live outputs from BioModels.org.
 
-See the full examples catalogue with **run commands and sample output**:
-
-→ **[Examples catalogue](https://bio.praison.ai/docs/examples.md)**
+Runnable scripts with **recorded sample output** (captured from live runs against BioModels.org).
 
 - [Minimal — 2 lines](https://bio.praison.ai/docs/examples/minimal.md)
+  Shortest possible scripts. Same tools, fewest lines.
 - [Small — no AI](https://bio.praison.ai/docs/examples/small.md)
+  10 direct tool calls. No API key. Fastest learning path.
 - [Agent — with AI](https://bio.praison.ai/docs/examples/big.md)
+  7 PraisonAI agent walkthroughs using BioModels toolsets and presets.
+- [Notebooks](https://bio.praison.ai/docs/examples/notebooks.md)
+  Interactive Jupyter notebooks for step-by-step discovery and simulation.
 
-Regenerate captured outputs:
+## Before you run
+
+```bash
+pip install "praisonai-bio[simulation]"
+python -c "import praisonai_bio"
+```
+
+Agent examples also need an OpenAI API key:
+
+```bash
+export OPENAI_API_KEY=sk-...
+```
+
+Regenerate all saved outputs from a source checkout:
 
 ```bash
 ./scripts/capture_example_outputs.sh
 ```
+
+Not sure which path to pick? Try the [Interactive Guide](https://bio.praison.ai/docs/interactive-guide.md) or launch the [Interactive Studio](https://bio.praison.ai/docs/interactive-ui.md).
+
+## All examples
+
+### Small — direct tools (no AI)
+
+| Example | Script | Docs |
+|---------|--------|------|
+| Search models | `examples/small/01_search.py` | [01 — Search](https://bio.praison.ai/docs/examples/small/search.md) |
+| Model metadata | `examples/small/02_model_info.py` | [02 — Model info](https://bio.praison.ai/docs/examples/small/model-info.md) |
+| Trust score | `examples/small/03_trust_score.py` | [03 — Trust score](https://bio.praison.ai/docs/examples/small/trust-score.md) |
+| Validate SBML | `examples/small/04_validate_sbml.py` | [04 — Validate SBML](https://bio.praison.ai/docs/examples/small/validate-sbml.md) |
+| Simulate | `examples/small/05_simulate.py` | [05 — Simulate](https://bio.praison.ai/docs/examples/small/simulate.md) |
+| Perturb | `examples/small/06_perturb.py` | [06 — Perturb](https://bio.praison.ai/docs/examples/small/perturb.md) |
+| Compare models | `examples/small/07_compare_models.py` | [07 — Compare models](https://bio.praison.ai/docs/examples/small/compare-models.md) |
+| Compare sims | `examples/small/08_compare_sims.py` | [08 — Compare sims](https://bio.praison.ai/docs/examples/small/compare-sims.md) |
+| Repro export | `examples/small/09_repro_export.py` | [09 — Repro export](https://bio.praison.ai/docs/examples/small/repro-export.md) |
+| SBML graph | `examples/small/10_sbml_graph.py` | [10 — SBML graph](https://bio.praison.ai/docs/examples/small/sbml-graph.md) |
+
+### Agent — with AI
+
+| Example | Script | Docs |
+|---------|--------|------|
+| Find models | `examples/big/01_find_models.py` | [01 — Find models](https://bio.praison.ai/docs/examples/big/find-models.md) |
+| Summarise model | `examples/big/02_summarise_model.py` | [02 — Summarise](https://bio.praison.ai/docs/examples/big/summarise-model.md) |
+| Discovery study | `examples/big/03_discovery_study.py` | [03 — Discovery](https://bio.praison.ai/docs/examples/big/discovery-study.md) |
+| Glycolysis demo | `examples/big/04_glycolysis_demo.py` | [04 — Glycolysis](https://bio.praison.ai/docs/examples/big/glycolysis-demo.md) |
+| Perturb + compare | `examples/big/05_perturb_compare.py` | [05 — Perturb compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md) |
+| Full repro study | `examples/big/06_full_repro_study.py` | [06 — Full repro](https://bio.praison.ai/docs/examples/big/full-repro-study.md) |
+| Presets + skills | `examples/big/07_agent_with_configs.py` | [07 — Agent configs](https://bio.praison.ai/docs/examples/big/agent-with-configs.md) |
+
+> **Note: Agent output varies**
+>
+> LLM replies differ slightly each run. Captured outputs on each page come from real live runs.
+
+## YAML workflows
+
+```bash
+praisonai workflow run workflows/cookbooks/glycolysis_demo.yaml
+```
+
+See [Workflows](https://bio.praison.ai/docs/concepts/workflows.md).
 
 ---
 
@@ -906,6 +1048,1402 @@ Each page includes **example code** (full + minimal tabs) and **tested output** 
 
 ---
 
+# 01 — Search BioModels
+
+Source: https://bio.praison.ai/docs/examples/small/search
+
+> Search BioModels.org for curated glycolysis models without an LLM key.
+
+# Example — 01 — Search BioModels
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/01_search.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/01_search.py)
+
+Search BioModels.org for curated glycolysis models without an LLM key.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/01_search.py
+```
+
+## Example code
+
+### Full script (examples/small/01_search.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.search_models.run(query="glycolysis", num_results=3))
+```
+
+### Minimal (examples/minimal/search.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.search_models.run(query="glycolysis", num_results=3))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (3,250 bytes)**
+
+```text
+{
+  "query": "glycolysis AND curationstatus:\"Manually curated\"",
+  "count": 10,
+  "models": [
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000471",
+      "lastModified": null,
+      "name": "Smallbone2013 - Yeast metabolic model with linlog rate law",
+      "submissionDate": "2013-02-14T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000471"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000472",
+      "lastModified": null,
+      "name": "Smallbone2013 - Yeast metabolic model with modular rate law",
+      "submissionDate": "2013-02-14T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000472"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000473",
+      "lastModified": null,
+      "name": "Smallbone2013 - Yeast metabolic model with modular rate law, merged with Pritchard 2002",
+      "submissionDate": "2013-02-14T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000473"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000469",
+      "lastModified": null,
+      "name": "Smallbone2013 - E.coli metabolic model with linlog rate law",
+      "submissionDate": "2013-02-14T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000469"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000470",
+      "lastModified": null,
+      "name": "Smallbone2013 - E.coli metabolic model with modular rate law",
+      "submissionDate": "2013-02-14T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000470"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000428",
+      "lastModified": null,
+      "name": "Achcar2012 - Glycolysis in bloodstream form T. brucei",
+      "submissionDate": "2012-09-13T00:00:00Z",
+      "submitter": "Lukas Endler",
+      "url": "https://www.biomodels.org/BIOMD0000000428"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000513",
+      "lastModified": null,
+      "name": "Kerkhoven2013 - Glycolysis in T.brucei - MODEL A",
+      "submissionDate": "2014-01-31T00:00:00Z",
+      "submitter": "Vijayalakshmi Chelliah",
+      "url": "https://www.biomodels.org/BIOMD0000000513"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000503",
+      "lastModified": null,
+      "name": "Messiha2013 - combined glycolysis and pentose phosphate pathway model",
+      "submissionDate": "2013-11-29T00:00:00Z",
+      "submitter": "Kieran Smallbone",
+      "url": "https://www.biomodels.org/BIOMD0000000503"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000482",
+      "lastModified": null,
+      "name": "Noguchi2013 - Insulin dependent glucose metabolism",
+      "submissionDate": "2013-01-02T00:00:00Z",
+      "submitter": "Rei Noguchi",
+      "url": "https://www.biomodels.org/BIOMD0000000482"
+    },
+    {
+      "format": "SBML",
+      "id": "BIOMD0000000172",
+      "lastModified": null,
+      "name": "Pritchard2002_glycolysis",
+      "submissionDate": "2008-05-20T00:00:00Z",
+      "submitter": "Nicolas Le Nov\u00e8re",
+      "url": "https://www.biomodels.org/BIOMD0000000172"
+    }
+  ]
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 02 — Model metadata
+
+Source: https://bio.praison.ai/docs/examples/small/model-info
+
+> Fetch metadata and curation fields for **BIOMD0000000206**.
+
+# Example — 02 — Model metadata
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/02_model_info.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/02_model_info.py)
+
+Fetch metadata and curation fields for **BIOMD0000000206**.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/02_model_info.py
+```
+
+## Example code
+
+### Full script (examples/small/02_model_info.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.get_modelinfo.run(model_id="BIOMD0000000206"))
+```
+
+### Minimal (examples/minimal/info.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.get_modelinfo.run(model_id="BIOMD0000000206"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (45,154 bytes)**
+
+```text
+<!doctype html>
+<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en"> <![endif]-->
+<!-- Consider adding an manifest.appcache: h5bp.com/d/Offline -->
+<!--[if gt IE 8]> <html class="no-js" lang="en"> <![endif]-->
+<html lang="en">
+<head>
+    
+<meta charset="utf-8">
+<!-- Use the .htaccess and remove these lines to avoid edge case issues.
+   More info: h5bp.com/b/378 -->
+<!-- Not yet implemented -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<!-- Describe what this page is about -->
+<meta name="description" content="BioModels is a repository of freely-available mathematical models of biological and biomedical systems. It hosts a vast selection of physiologically and pharmaceutically
+relevant mechanistic models in standard formats."/>
+<meta name="keywords" content="BioModels Database, biomodels, systems biology, bioinformatics, computational
+    modelling, systems modelling, model repository, model database, SBML, PharmML, COMBINE Archive, OMEX,
+    public domain">
+<meta name="author" content="BioModels"/>
+<meta name="google" content="notranslate"/>
+<meta name="google-site-verification" content="Lw3ylc1DHWxe6umaxo3tA-Dm-QWs5YsG1b1EXIhNmPw"/>
+<meta name="ebi:masthead-color" content="#254146">
+<meta name="ebi:masthead-image" content="//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/images/backgrounds/embl-ebi-background.jpg"/>
+<!-- Mobile viewport optimized: j.mp/bplateviewport -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Place favicon.ico and apple-touch-icon.png in the root directory: mathiasbynens.be/notes/touch-icons -->
+<link rel="apple-touch-icon" sizes="57x57" href="https://www.biomodels.org/images/biomodels/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="https://www.biomodels.org/images/biomodels/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="https://www.biomodels.org/images/biomodels/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="https://www.biomodels.org/images/biomodels/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="https://www.biomodels.org/images/biomodels/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="https://www.biomodels.org/images/biomodels/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="https://www.biomodels.org/images/biomodels/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="https://www.biomodels.org/images/biomodels/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.biomodels.org/images/biomodels/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="https://www.biomodels.org/images/biomodels/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.biomodels.org/images/biomodels/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="https://www.biomodels.org/images/biomodels/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.biomodels.org/images/biomodels/favicon-16x16.png">
+<link rel="manifest" href="https://www.biomodels.org/images/biomodels/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="https://www.biomodels.org/images/biomodels/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<!-- If you link to any other sites frequently, consider optimising performance with a DNS prefetch -->
+<link rel="dns-prefetch" href="https://ebi.emblstatic.net/" />
+<!-- CSS: implied media=all -->
+<!-- CSS concatenated and minified via ant build script -->
+<link rel="stylesheet" type="text/css"
+      href="https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/css/ebi-global.css"
+      media="none" onload="if(media!=='all') media='all'">
+<link rel="stylesheet" type="text/css"
+      href="https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css"
+      media="none" onload="if(media!=='all') media='all'">
+<!-- you can replace this with [projectname]-colours.css. See http://frontier.ebi.ac.uk/web/style/colour
+for details of how to do this -->
+<style>
+    /* You have the option of setting a maximum width for your page, and making sure everything is centered */
+    body {
+        margin: 2px 5px auto;
+    }
+    li.divider {
+        border-top: 1px solid #999;
+    }
+    #local-masthead nav ul.menu li:hover {
+        background: rgb(0,124,130);
+    }
+</style>
+<link rel="stylesheet" type="text/css" href="/css/common.css">
+<!-- end CSS-->
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"
+        integrity="sha256-VAvG3sHdS5LqTT+5A/aeq/bZGa/Uj04xKxY8KM/w9EE=" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js"
+        integrity="sha256-xNjb53/rY+WmG+4L6tTl9m6PpqknWZvRt0rO1SRnJzw=" crossorigin="anonymous"></script>
+<title>Login | BioModels</title>
+    <script type="text/javascript">
+        $.appName = "biomodels";
+        $.serverUrl = "https://www.biomodels.org";
+        var helpHidden=1;
+        
+            var helpWidth=-1;
+            var maxWidth=-1;
+            var maxHelpWidth=800;
+            var minHelpWidth=50;
+            var stepWidth=30;
+            var syncResize=0;
+            function adjustWidth(newWidth) {
+                if (syncResize==1) {
+                    var delta= helpWidth - newWidth;
+                    var mainWidth=$("#mainframe" ).width();
+                    if (maxWidth==-1) {
+                        maxWidth=mainWidth;
+                    }
+                    if (maxWidth<(mainWidth+delta)) {
+                        mainWidth=maxWidth;
+                    }
+                    else {
+                        mainWidth+=delta;
+                    }
+                    $( "#mainframe" ).width(mainWidth);
+                    helpWidth=newWidth;
+                }
+            }
+            function hideHelp() {
+                $( "#helpPanel" ).removeClass("helpHeightWorkaround")
+                adjustWidth(0);
+                $( "#helpPanel" ).hide();
+                helpHidden=1;
+                helpWidth=-1;
+                $('#toggleHelp').text("More about this page");
+                $('#toggleHelp').attr("title", "Access help for this page");
+            }
+            function showHelp() {
+                $( "#helpPanel" ).addClass("helpHeightWorkaround")
+                helpWidth=-1;
+                $("html, body").animate({ scrollTop: 0 }, "medium");
+                $( "#helpPanel" ).width(800);
+                    $( "#helpPanel" ).show();
+                    adjustWidth(800);
+                    $( "#helpPanel" ).position({
+                        my: "right-1 bottom",
+                        at: "right-1 bottom",
+                        of: ".main-menu"
+                    });
+                    helpHidden=0;
+                    $('#toggleHelp').text("Hide help");
+                    $('#toggleHelp').attr("title", "Hide help");
+                }
+                var isDragged=false;
+        
+        $(function() {
+        
+        
+            $("#helpPanel").resizable({
+                        handles: 'n,e,s,w',
+                        maxWidth: maxHelpWidth,
+                        animate: true,
+                        resize: function( event, ui ) {
+                            if (helpWidth==-1) {
+                                helpWidth=ui.originalSize.width;
+                            }
+                            adjustWidth(ui.size.width);
+                        }
+            });
+            $( "#helpPanel").draggable({ cursor: "move",
+                                          revert: false,
+                                          contai
+... (truncated for readability)
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 03 — Trust scorecard
+
+Source: https://bio.praison.ai/docs/examples/small/trust-score
+
+> Compute curation and publication trust score for **BIOMD0000000206**.
+
+# Example — 03 — Trust scorecard
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/03_trust_score.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/03_trust_score.py)
+
+Compute curation and publication trust score for **BIOMD0000000206**.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/03_trust_score.py
+```
+
+## Example code
+
+### Full script (examples/small/03_trust_score.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.trust_scorecard.run(model_id="BIOMD0000000206"))
+```
+
+### Minimal (examples/minimal/trust.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.trust_scorecard.run(model_id="BIOMD0000000206"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (47,789 bytes)**
+
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "trust_score": 0,
+  "reasons": [],
+  "metadata": "\n\n\n\n<!doctype html>\n\n\n\n\n\n\n\n\n\n\n\n\n<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en\"> <![endif]-->\n<!-- Consider adding an manifest.appcache: h5bp.com/d/Offline -->\n<!--[if gt IE 8]> <html class=\"no-js\" lang=\"en\"> <![endif]-->\n\n<html lang=\"en\">\n<head>\n    \n\n\n\n\n\n\n<meta charset=\"utf-8\">\n<!-- Use the .htaccess and remove these lines to avoid edge case issues.\n   More info: h5bp.com/b/378 -->\n<!-- Not yet implemented -->\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<!-- Describe what this page is about -->\n<meta name=\"description\" content=\"BioModels is a repository of freely-available mathematical models of biological and biomedical systems. It hosts a vast selection of physiologically and pharmaceutically\nrelevant mechanistic models in standard formats.\"/>\n<meta name=\"keywords\" content=\"BioModels Database, biomodels, systems biology, bioinformatics, computational\n    modelling, systems modelling, model repository, model database, SBML, PharmML, COMBINE Archive, OMEX,\n    public domain\">\n<meta name=\"author\" content=\"BioModels\"/>\n<meta name=\"google\" content=\"notranslate\"/>\n<meta name=\"google-site-verification\" content=\"Lw3ylc1DHWxe6umaxo3tA-Dm-QWs5YsG1b1EXIhNmPw\"/>\n<meta name=\"ebi:masthead-color\" content=\"#254146\">\n<meta name=\"ebi:masthead-image\" content=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/images/backgrounds/embl-ebi-background.jpg\"/>\n\n<!-- Mobile viewport optimized: j.mp/bplateviewport -->\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\n<!-- Place favicon.ico and apple-touch-icon.png in the root directory: mathiasbynens.be/notes/touch-icons -->\n\n<link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-57x57.png\">\n<link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-60x60.png\">\n<link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-72x72.png\">\n<link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-76x76.png\">\n<link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-114x114.png\">\n<link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-120x120.png\">\n<link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-144x144.png\">\n<link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-152x152.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-180x180.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"  href=\"https://www.biomodels.org/images/biomodels/android-icon-192x192.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://www.biomodels.org/images/biomodels/favicon-32x32.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"https://www.biomodels.org/images/biomodels/favicon-96x96.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://www.biomodels.org/images/biomodels/favicon-16x16.png\">\n<link rel=\"manifest\" href=\"https://www.biomodels.org/images/biomodels/manifest.json\">\n<meta name=\"msapplication-TileColor\" content=\"#ffffff\">\n<meta name=\"msapplication-TileImage\" content=\"https://www.biomodels.org/images/biomodels/ms-icon-144x144.png\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n\n<!-- If you link to any other sites frequently, consider optimising performance with a DNS prefetch -->\n<link rel=\"dns-prefetch\" href=\"https://ebi.emblstatic.net/\" />\n<!-- CSS: implied media=all -->\n<!-- CSS concatenated and minified via ant build script -->\n<link rel=\"stylesheet\" type=\"text/css\"\n      href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/css/ebi-global.css\"\n      media=\"none\" onload=\"if(media!=='all') media='all'\">\n<link rel=\"stylesheet\" type=\"text/css\"\n      href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\"\n      media=\"none\" onload=\"if(media!=='all') media='all'\">\n\n<!-- you can replace this with [projectname]-colours.css. See http://frontier.ebi.ac.uk/web/style/colour\nfor details of how to do this -->\n<style>\n    /* You have the option of setting a maximum width for your page, and making sure everything is centered */\n    body {\n        margin: 2px 5px auto;\n    }\n    li.divider {\n        border-top: 1px solid #999;\n    }\n\n    #local-masthead nav ul.menu li:hover {\n        background: rgb(0,124,130);\n    }\n</style>\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/css/common.css\">\n<!-- end CSS-->\n<script src=\"https://code.jquery.com/jquery-1.11.1.min.js\"\n        integrity=\"sha256-VAvG3sHdS5LqTT+5A/aeq/bZGa/Uj04xKxY8KM/w9EE=\" crossorigin=\"anonymous\"></script>\n\n<script src=\"https://code.jquery.com/ui/1.11.4/jquery-ui.min.js\"\n        integrity=\"sha256-xNjb53/rY+WmG+4L6tTl9m6PpqknWZvRt0rO1SRnJzw=\" crossorigin=\"anonymous\"></script>\n\n<title>Login | BioModels</title>\n\n    <script type=\"text/javascript\">\r\n\n        $.appName = \"biomodels\";\n        $.serverUrl = \"https://www.biomodels.org\";\n        var helpHidden=1;\n\n        \n            var helpWidth=-1;\n            var maxWidth=-1;\n            var maxHelpWidth=800;\n            var minHelpWidth=50;\n            var stepWidth=30;\n            var syncResize=0;\n            function adjustWidth(newWidth) {\n                if (syncResize==1) {\n                    var delta= helpWidth - newWidth;\n                    var mainWidth=$(\"#mainframe\" ).width();\n                    if (maxWidth==-1) {\n                        maxWidth=mainWidth;\n                    }\n                    if (maxWidth<(mainWidth+delta)) {\n                        mainWidth=maxWidth;\n                    }\n                    else {\n                        mainWidth+=delta;\n                    }\n                    $( \"#mainframe\" ).width(mainWidth);\n                    helpWidth=newWidth;\n                }\n            }\n\n            function hideHelp() {\n                $( \"#helpPanel\" ).removeClass(\"helpHeightWorkaround\")\n                adjustWidth(0);\n                $( \"#helpPanel\" ).hide();\n                helpHidden=1;\n                helpWidth=-1;\n                $('#toggleHelp').text(\"More about this page\");\n                $('#toggleHelp').attr(\"title\", \"Access help for this page\");\n            }\n\n            function showHelp() {\n                $( \"#helpPanel\" ).addClass(\"helpHeightWorkaround\")\n                helpWidth=-1;\n                $(\"html, body\").animate({ scrollTop: 0 }, \"medium\");\n                $( \"#helpPanel\" ).width(800);\n                    $( \"#helpPanel\" ).show();\n                    adjustWidth(800);\n                    $( \"#helpPanel\" ).position({\n                        my: \"right-1 bottom\",\n                        at: \"right-1 bottom\",\n                        of: \".main-menu\"\n                    });\n                    helpHidden=0;\n                    $('#toggleHelp').text(\"Hide help\");\n                    $('#toggleHelp').attr(\"title\", \"Hide help\");\n                }\n                var isDragged=false;\n        \n        $(function() {\n        \n        \n            $(\"#helpPanel\").resizable({\n                        handles: 'n,e,s,w',\
+... (truncated for readability)
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 04 — Validate SBML
+
+Source: https://bio.praison.ai/docs/examples/small/validate-sbml
+
+> Download and validate SBML structure (species, reactions, root element).
+
+# Example — 04 — Validate SBML
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/04_validate_sbml.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/04_validate_sbml.py)
+
+Download and validate SBML structure (species, reactions, root element).
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/04_validate_sbml.py
+```
+
+## Example code
+
+### Full script (examples/small/04_validate_sbml.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_validate.run(model_id="BIOMD0000000206"))
+```
+
+### Minimal (examples/minimal/validate.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_validate.run(model_id="BIOMD0000000206"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+{
+  "valid": true,
+  "species_count": 9,
+  "reaction_count": 11,
+  "issues": []
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 05 — Simulate model
+
+Source: https://bio.praison.ai/docs/examples/small/simulate
+
+> Run a time-course simulation of **BIOMD0000000206** with BASICO/COPASI.
+
+# Example — 05 — Simulate model
+
+**Category:** Small (BASICO simulation) · **Script:** [`examples/small/05_simulate.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/05_simulate.py)
+
+Run a time-course simulation of **BIOMD0000000206** with BASICO/COPASI.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+pip install "praisonai-bio[simulation]"
+python examples/small/05_simulate.py
+```
+
+## Example code
+
+### Full script (examples/small/05_simulate.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.simulate_model.run(model_id="BIOMD0000000206", duration=10))
+```
+
+### Minimal (examples/minimal/simulate.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.simulate_model.run(model_id="BIOMD0000000206", duration=10))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (30,170 bytes)**
+
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "duration": 10,
+  "result_preview": {
+    "ATP": {
+      "0.0": 2.0,
+      "0.1": 2.198373924576368,
+      "0.2": 2.5363620777006464,
+      "0.3": 2.436711607936661,
+      "0.4": 0.591480322644684,
+      "0.5": 2.7266323366515537,
+      "0.6": 2.987050851937539,
+      "0.7": 1.806768540169647,
+      "0.8": 1.597307803335787,
+      "0.9": 2.9858535291776684,
+      "1.0": 2.7088400025984445,
+      "1.1": 0.6898529401422498,
+      "1.2": 2.7252582310206663,
+      "1.3": 3.0175489969725002,
+      "1.4": 1.7745259724400861,
+      "1.5": 1.8042300966571765,
+      "1.6": 3.0073448137788668,
+      "1.7": 2.652378956041299,
+      "1.8": 0.5910358025001428,
+      "1.9": 2.7822698672721815,
+      "2.0": 3.001580629902508,
+      "2.1": 1.6015960556225748,
+      "2.2": 2.0897764380035886,
+      "2.3": 3.024393933445793,
+      "2.4": 2.5513483266831867,
+      "2.5": 0.49175229605841175,
+      "2.6": 2.836657525255043,
+      "2.7": 2.9728350450599326,
+      "2.8": 1.410338999817281,
+      "2.9": 2.2872112038818266,
+      "3.0": 3.0360112716598993,
+      "3.1": 2.4310251523033224,
+      "3.2": 0.4132781392187295,
+      "3.3": 2.8835245044713598,
+      "3.4": 2.9339219946861332,
+      "3.5": 1.219171107746969,
+      "3.6": 2.432729483274318,
+      "3.7": 3.042079303372626,
+      "3.8": 2.2941102777133398,
+      "3.9": 0.3611267541987522,
+      "4.0": 2.9234190861896523,
+      "4.1": 2.884145824063547,
+      "4.2": 1.0362195817626174,
+      "4.3": 2.5465717360845503,
+      "4.4": 3.0423082754326822,
+      "4.5": 2.1414322628778475,
+      "4.6": 0.38726850647010314,
+      "4.7": 2.9570346369776015,
+      "4.8": 2.8223692901929525,
+      "4.9": 0.868244140392406,
+      "5.0": 2.6389951509719682,
+      "5.1": 3.0362318691776333,
+      "5.2": 1.9742750896807288,
+      "5.3": 1.09696720544211,
+      "5.4": 2.9848555315061396,
+      "5.5": 2.7473915911332574,
+      "5.6": 0.7202839597165148,
+      "5.7": 2.715872274773494,
+      "5.8": 3.0232555191365584,
+      "5.9": 1.7947580813488109,
+      "6.0": 1.773150134901777,
+      "6.1": 3.007209905638568,
+      "6.2": 2.6580936408330977,
+      "6.3": 0.5951458059166218,
+      "6.4": 2.7807012574021237,
+      "6.5": 3.0026279321370652,
+      "6.6": 1.6062787036879924,
+      "6.7": 2.0847808778162875,
+      "6.8": 3.0242275817424935,
+      "6.9": 2.5534891570799134,
+      "7.0": 0.49326480175981324,
+      "7.1": 2.8358608620052044,
+      "7.2": 2.9734081611347722,
+      "7.3": 1.4132878690060493,
+      "7.4": 2.2847057915800257,
+      "7.5": 3.035891693149019,
+      "7.6": 2.4329004849998856,
+      "7.7": 0.4142406545060236,
+      "7.8": 2.8829040222090954,
+      "7.9": 2.934567000249735,
+      "8.0": 1.2219060564318611,
+      "8.1": 2.430870037337932,
+      "8.2": 3.042033011798304,
+      "8.3": 2.296230720635172,
+      "8.4": 0.3616091995863782,
+      "8.5": 2.9228838149588365,
+      "8.6": 2.8849584853836734,
+      "8.7": 1.0387994204156106,
+      "8.8": 2.545072437093181,
+      "8.9": 3.0423441114455216,
+      "9.0": 2.1437462567613212,
+      "9.1": 0.3851400650465386,
+      "9.2": 2.9565838156394437,
+      "9.3": 2.8233603429133742,
+      "9.4": 0.8705256647260657,
+      "9.5": 2.637788872860143,
+      "9.6": 3.0363672284853904,
+      "9.7": 1.976791514108713,
+      "9.8": 1.0808522561325702,
+      "9.9": 2.984499719998031,
+      "10.0": 2.748563347854475
+    },
+    "Triose_Gly3Phos_DHAP": {
+      "0.0": 0.6,
+      "0.1": 0.5221595437230088,
+      "0.2": 0.5297061170548384,
+      "0.3": 0.5861912116684278,
+      "0.4": 0.5755015604308595,
+      "0.5": 0.48337647178846227,
+      "0.6": 0.5653684497780719,
+      "0.7": 0.6135460172943659,
+      "0.8": 0.47388409189176806,
+      "0.9": 0.5255883705035896,
+      "1.0": 0.5935765687841684,
+      "1.1": 0.5947748503929388,
+      "1.2": 0.48266511691725006,
+      "1.3": 0.5693952872772331,
+      "1.4": 0.6165506111137373,
+      "1.5": 0.4707763888951694,
+      "1.6": 0.531116672266018,
+      "1.7": 0.5970716066324732,
+      "1.8": 0.5860100258625884,
+      "1.9": 0.48793637234103376,
+      "2.0": 0.574146698394468,
+      "2.1": 0.6180371381537791,
+      "2.2": 0.46760442526091023,
+      "2.3": 0.5381643660222474,
+      "2.4": 0.6006152016709417,
+      "2.5": 0.5718719246960451,
+      "2.6": 0.4943959379287407,
+      "2.7": 0.5785802073598937,
+      "2.8": 0.6180919571310665,
+      "2.9": 0.4672630516026093,
+      "3.0": 0.545127225860657,
+      "3.1": 0.6042085638900262,
+      "3.2": 0.5540160468434574,
+      "3.3": 0.5013390567636842,
+      "3.4": 0.5826492332379197,
+      "3.5": 0.6164105134954353,
+      "3.6": 0.46896524818088753,
+      "3.7": 0.5517775504037613,
+      "3.8": 0.607785997203886,
+      "3.9": 0.5320888866040542,
+      "4.0": 0.5085756574638559,
+      "4.1": 0.5864296804848728,
+      "4.2": 0.6126709367403602,
+      "4.3": 0.4721669253497456,
+      "4.4": 0.5580347804639929,
+      "4.5": 0.6112040610533872,
+      "4.6": 0.5058167620973502,
+      "4.7": 0.5159754909061488,
+      "4.8": 0.5900191596982292,
+      "4.9": 0.6065981703763971,
+      "5.0": 0.4765192927422645,
+      "5.1": 0.5638456142490572,
+      "5.2": 0.6142490862827401,
+      "5.3": 0.48130945732075014,
+      "5.4": 0.5234210831666991,
+      "5.5": 0.5935195377914101,
+      "5.6": 0.5979672641165344,
+      "5.7": 0.48178018992672017,
+      "5.8": 0.569191539742456,
+      "5.9": 0.6166414345338538,
+      "6.0": 0.47120681867892716,
+      "6.1": 0.530810145760359,
+      "6.2": 0.5970160252033024,
+      "6.3": 0.5865740052522113,
+      "6.4": 0.48775445169689374,
+      "6.5": 0.5740696430316302,
+      "6.6": 0.6180486396443214,
+      "6.7": 0.4676385357260562,
+      "6.8": 0.5380423146947467,
+      "6.9": 0.6005621016515055,
+      "7.0": 0.572152648702659,
+      "7.1": 0.494287856379574,
+      "7.2": 0.5785189934798218,
+      "7.3": 0.6181067231289267,
+      "7.4": 0.4672514858878816,
+      "7.5": 0.5450276646092514,
+      "7.6": 0.604157801503515,
+      "7.7": 0.5543012898619473,
+      "7.8": 0.5012370845798756,
+      "7.9": 0.5825928238225628,
+      "8.0": 0.6164492728849374,
+      "8.1": 0.4689289573015287,
+      "8.2": 0.5516838001246127,
+      "8.3": 0.6077341870069526,
+      "8.4": 0.5324405089725911,
+      "8.5": 0.5084684766369832,
+      "8.6": 0.5863759605049091,
+      "8.7": 0.6127419439992076,
+      "8.8": 0.47211081202745386,
+      "8.9": 0.5579461760810529,
+      "9.0": 0.6111568854950487,
+      "9.1": 0.506223120813524,
+      "9.2": 0.5158678585931242,
+      "9.3": 0.589967644312458,
+      "9.4": 0.6067036038886402,
+      "9.5": 0.47644989377844665,
+      "9.6": 0.5637647319425763,
+      "9.7": 0.6142087931713566,
+      "9.8": 0.4815508067763209,
+      "9.9": 0.5233143593202284,
+      "10.0": 0.5934696731371177
+    },
+    "Acetaldehyde": {
+      "0.0": 0.08,
+      "0.1": 0.07335847757468578,
+      "0.2": 0.07469875170440753,
+      "0.3": 0.07186196405446985,
+      "0.4": 0.06998208568868784,
+      "0.5": 0.07923360770729088,
+      "0.6": 0.07769827562510051,
+      "0.7": 0.06956716402251295,
+      "0.8": 0.07687785138490112,
+      "0.9": 0.08026829585758885,
+      "1.0": 0.07408646701826664,
+      "1.1": 0.06987561463626976,
+      "1.2": 0.08015043347295646,
+      "1.3": 0.07858359624537233,
+      "1.4": 0.06982681160155142,
+      "1.5": 0.07762899525353797,
+      "1.6": 0.08054194906145717,
+      "1.7": 0.07372484357355899,
+      "1.8": 0.07047899660493483,
+      "1.9": 0.08042532970478822,
+      "2.0": 0.07818281725610428,
+      "2.1": 0.0695447535936007,
+      "2.2": 0.07832929947732425,
+      "2.3": 0.08043785973218741,
+      "2.4": 0.07298894636265241,
+      "2.5": 0.07133494755925701,
+      "2.6": 0.08057385115607817,
+      "2.7": 0.07757661000923256,
+      "2.8": 0.06931475405365792,
+      "2.9": 0.07888890055972826,
+      "3.0": 0.08024005141496508,
+      "3.1": 0.07224740752243766,
+      "3.2": 0.07246558196153809,
+      "3.3": 0.08066816156411277,
+      "3.4": 0.07689226274105035,
+      "3.5": 0.06920996404451343,
+      "3.6": 0.07934120643799
+... (truncated for readability)
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 06 — Parameter perturbation
+
+Source: https://bio.praison.ai/docs/examples/small/perturb
+
+> Run a perturbed simulation with an overridden parameter on **BIOMD0000000206**.
+
+# Example — 06 — Parameter perturbation
+
+**Category:** Small (BASICO simulation) · **Script:** [`examples/small/06_perturb.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/06_perturb.py)
+
+Run a perturbed simulation with an overridden parameter on **BIOMD0000000206**.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/06_perturb.py
+```
+
+## Example code
+
+### Full script (examples/small/06_perturb.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.simulate_perturbation.run(model_id="BIOMD0000000206", parameter="vGAPD", value=1.5, duration=10))
+```
+
+### Minimal (examples/minimal/perturb.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.simulate_perturbation.run(model_id="BIOMD0000000206", parameter="vGAPD", value=1.5, duration=10))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (3,184 bytes)**
+
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "parameter": "vGAPD",
+  "value": 1.5,
+  "duration": 10,
+  "result_preview": {
+    "ATP": {
+      "0.0": 2.0,
+      "0.1": 2.1983739245764577,
+      "0.2": 2.5363620776927105,
+      "0.3": 2.4367116079296784,
+      "0.4": 0.5914803244888495,
+      "0.5": 2.726633800009045,
+      "0.6": 2.9870503571215083,
+      "0.7": 1.8067572077670315,
+      "0.8": 1.5973452814223046,
+      "0.9": 2.9858575167310293
+    },
+    "Triose_Gly3Phos_DHAP": {
+      "0.0": 0.6,
+      "0.1": 0.5221595437231071,
+      "0.2": 0.5297061170548311,
+      "0.3": 0.5861912116682712,
+      "0.4": 0.5755015606499059,
+      "0.5": 0.4833764214719952,
+      "0.6": 0.5653686461246638,
+      "0.7": 0.6135462912051038,
+      "0.8": 0.4738832484958793,
+      "0.9": 0.5255895092546194
+    },
+    "Acetaldehyde": {
+      "0.0": 0.08,
+      "0.1": 0.07335847757468154,
+      "0.2": 0.07469875170436602,
+      "0.3": 0.07186196405450508,
+      "0.4": 0.06998208567838875,
+      "0.5": 0.07923364277040648,
+      "0.6": 0.07769822637043043,
+      "0.7": 0.0695671215227605,
+      "0.8": 0.07687791668388505,
+      "0.9": 0.08026827520190408
+    },
+    "NAD": {
+      "0.0": 0.6,
+      "0.1": 0.5841409532182759,
+      "0.2": 0.5961091936788686,
+      "0.3": 0.5630255561924847,
+      "0.4": 0.5360152936469499,
+      "0.5": 0.6378602291420262,
+      "0.6": 0.6212554883068715,
+      "0.7": 0.5316452142573425,
+      "0.8": 0.6049738666933683,
+      "0.9": 0.6438720680210522
+    },
+    "Pyruvate": {
+      "0.0": 8.0,
+      "0.1": 8.220380927545433,
+      "0.2": 8.202222827755952,
+      "0.3": 8.401651395753671,
+      "0.4": 8.475770234600862,
+      "0.5": 7.99564713658697,
+      "0.6": 8.152072447098028,
+      "0.7": 8.56449825054115,
+      "0.8": 8.238676686097142,
+      "0.9": 8.018593974688102
+    },
+    "Glucose": {
+      "0.0": 1.0,
+      "0.1": 1.0399455773288608,
+      "0.2": 1.1684877547702,
+      "0.3": 0.6678815286632379,
+      "0.4": 0.21847972482757524,
+      "0.5": 1.8449597348080846,
+      "0.6": 1.319175133938899,
+      "0.7": 0.3462687950895955,
+      "0.8": 1.3336584028648553,
+      "0.9": 1.741993424672797
+    },
+    "extracellular acetaldehyde": {
+      "0.0": 0.02,
+      "0.1": 0.023408949181630556,
+      "0.2": 0.02363509387661248,
+      "0.3": 0.02256998429108233,
+      "0.4": 0.023238322263884312,
+      "0.5": 0.025309465070672662,
+      "0.6": 0.024235416302239368,
+      "0.7": 0.022156458867653953,
+      "0.8": 0.0249871834859801,
+      "0.9": 0.025394005811056438
+    },
+    "3PG": {
+      "0.0": 0.7,
+      "0.1": 0.559192782108747,
+      "0.2": 0.6434716381814118,
+      "0.3": 0.5765348207296078,
+      "0.4": 0.3229221834459059,
+      "0.5": 0.7993564671352608,
+      "0.6": 0.8426703354577103,
+      "0.7": 0.45276874627339964,
+      "0.8": 0.5291648655530613,
+      "0.9": 0.9198459980969327
+    },
+    "F16P": {
+      "0.0": 5.0,
+      "0.1": 5.0170621538183635,
+      "0.2": 4.865760578523175,
+      "0.3": 5.268158889277177,
+      "0.4": 5.9885705491710945,
+      "0.5": 4.397321214243571,
+      "0.6": 4.706281113636682,
+      "0.7": 5.724646234514172,
+      "0.8": 5.054246049414715,
+      "0.9": 4.41875569738944
+    }
+  }
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 07 — Compare two models
+
+Source: https://bio.praison.ai/docs/examples/small/compare-models
+
+> Compare **BIOMD0000000206** and **BIOMD0000000064** metadata and SBML structure.
+
+# Example — 07 — Compare two models
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/07_compare_models.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/07_compare_models.py)
+
+Compare **BIOMD0000000206** and **BIOMD0000000064** metadata and SBML structure.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/07_compare_models.py
+```
+
+## Example code
+
+### Full script (examples/small/07_compare_models.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.compare_models.run(model_id_a="BIOMD0000000206", model_id_b="BIOMD0000000064"))
+```
+
+### Minimal (examples/minimal/compare_models.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.compare_models.run(model_id_a="BIOMD0000000206", model_id_b="BIOMD0000000064"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (95,556 bytes)**
+
+```text
+{
+  "model_a": {
+    "id": "BIOMD0000000206",
+    "summary": "\n\n\n\n<!doctype html>\n\n\n\n\n\n\n\n\n\n\n\n\n<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en\"> <![endif]-->\n<!-- Consider adding an manifest.appcache: h5bp.com/d/Offline -->\n<!--[if gt IE 8]> <html class=\"no-js\" lang=\"en\"> <![endif]-->\n\n<html lang=\"en\">\n<head>\n    \n\n\n\n\n\n\n<meta charset=\"utf-8\">\n<!-- Use the .htaccess and remove these lines to avoid edge case issues.\n   More info: h5bp.com/b/378 -->\n<!-- Not yet implemented -->\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<!-- Describe what this page is about -->\n<meta name=\"description\" content=\"BioModels is a repository of freely-available mathematical models of biological and biomedical systems. It hosts a vast selection of physiologically and pharmaceutically\nrelevant mechanistic models in standard formats.\"/>\n<meta name=\"keywords\" content=\"BioModels Database, biomodels, systems biology, bioinformatics, computational\n    modelling, systems modelling, model repository, model database, SBML, PharmML, COMBINE Archive, OMEX,\n    public domain\">\n<meta name=\"author\" content=\"BioModels\"/>\n<meta name=\"google\" content=\"notranslate\"/>\n<meta name=\"google-site-verification\" content=\"Lw3ylc1DHWxe6umaxo3tA-Dm-QWs5YsG1b1EXIhNmPw\"/>\n<meta name=\"ebi:masthead-color\" content=\"#254146\">\n<meta name=\"ebi:masthead-image\" content=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/images/backgrounds/embl-ebi-background.jpg\"/>\n\n<!-- Mobile viewport optimized: j.mp/bplateviewport -->\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\n<!-- Place favicon.ico and apple-touch-icon.png in the root directory: mathiasbynens.be/notes/touch-icons -->\n\n<link rel=\"apple-touch-icon\" sizes=\"57x57\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-57x57.png\">\n<link rel=\"apple-touch-icon\" sizes=\"60x60\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-60x60.png\">\n<link rel=\"apple-touch-icon\" sizes=\"72x72\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-72x72.png\">\n<link rel=\"apple-touch-icon\" sizes=\"76x76\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-76x76.png\">\n<link rel=\"apple-touch-icon\" sizes=\"114x114\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-114x114.png\">\n<link rel=\"apple-touch-icon\" sizes=\"120x120\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-120x120.png\">\n<link rel=\"apple-touch-icon\" sizes=\"144x144\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-144x144.png\">\n<link rel=\"apple-touch-icon\" sizes=\"152x152\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-152x152.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.biomodels.org/images/biomodels/apple-icon-180x180.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\"  href=\"https://www.biomodels.org/images/biomodels/android-icon-192x192.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://www.biomodels.org/images/biomodels/favicon-32x32.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"96x96\" href=\"https://www.biomodels.org/images/biomodels/favicon-96x96.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"https://www.biomodels.org/images/biomodels/favicon-16x16.png\">\n<link rel=\"manifest\" href=\"https://www.biomodels.org/images/biomodels/manifest.json\">\n<meta name=\"msapplication-TileColor\" content=\"#ffffff\">\n<meta name=\"msapplication-TileImage\" content=\"https://www.biomodels.org/images/biomodels/ms-icon-144x144.png\">\n<meta name=\"theme-color\" content=\"#ffffff\">\n\n<!-- If you link to any other sites frequently, consider optimising performance with a DNS prefetch -->\n<link rel=\"dns-prefetch\" href=\"https://ebi.emblstatic.net/\" />\n<!-- CSS: implied media=all -->\n<!-- CSS concatenated and minified via ant build script -->\n<link rel=\"stylesheet\" type=\"text/css\"\n      href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.3/css/ebi-global.css\"\n      media=\"none\" onload=\"if(media!=='all') media='all'\">\n<link rel=\"stylesheet\" type=\"text/css\"\n      href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\"\n      media=\"none\" onload=\"if(media!=='all') media='all'\">\n\n<!-- you can replace this with [projectname]-colours.css. See http://frontier.ebi.ac.uk/web/style/colour\nfor details of how to do this -->\n<style>\n    /* You have the option of setting a maximum width for your page, and making sure everything is centered */\n    body {\n        margin: 2px 5px auto;\n    }\n    li.divider {\n        border-top: 1px solid #999;\n    }\n\n    #local-masthead nav ul.menu li:hover {\n        background: rgb(0,124,130);\n    }\n</style>\n<link rel=\"stylesheet\" type=\"text/css\" href=\"/css/common.css\">\n<!-- end CSS-->\n<script src=\"https://code.jquery.com/jquery-1.11.1.min.js\"\n        integrity=\"sha256-VAvG3sHdS5LqTT+5A/aeq/bZGa/Uj04xKxY8KM/w9EE=\" crossorigin=\"anonymous\"></script>\n\n<script src=\"https://code.jquery.com/ui/1.11.4/jquery-ui.min.js\"\n        integrity=\"sha256-xNjb53/rY+WmG+4L6tTl9m6PpqknWZvRt0rO1SRnJzw=\" crossorigin=\"anonymous\"></script>\n\n<title>Login | BioModels</title>\n\n    <script type=\"text/javascript\">\r\n\n        $.appName = \"biomodels\";\n        $.serverUrl = \"https://www.biomodels.org\";\n        var helpHidden=1;\n\n        \n            var helpWidth=-1;\n            var maxWidth=-1;\n            var maxHelpWidth=800;\n            var minHelpWidth=50;\n            var stepWidth=30;\n            var syncResize=0;\n            function adjustWidth(newWidth) {\n                if (syncResize==1) {\n                    var delta= helpWidth - newWidth;\n                    var mainWidth=$(\"#mainframe\" ).width();\n                    if (maxWidth==-1) {\n                        maxWidth=mainWidth;\n                    }\n                    if (maxWidth<(mainWidth+delta)) {\n                        mainWidth=maxWidth;\n                    }\n                    else {\n                        mainWidth+=delta;\n                    }\n                    $( \"#mainframe\" ).width(mainWidth);\n                    helpWidth=newWidth;\n                }\n            }\n\n            function hideHelp() {\n                $( \"#helpPanel\" ).removeClass(\"helpHeightWorkaround\")\n                adjustWidth(0);\n                $( \"#helpPanel\" ).hide();\n                helpHidden=1;\n                helpWidth=-1;\n                $('#toggleHelp').text(\"More about this page\");\n                $('#toggleHelp').attr(\"title\", \"Access help for this page\");\n            }\n\n            function showHelp() {\n                $( \"#helpPanel\" ).addClass(\"helpHeightWorkaround\")\n                helpWidth=-1;\n                $(\"html, body\").animate({ scrollTop: 0 }, \"medium\");\n                $( \"#helpPanel\" ).width(800);\n                    $( \"#helpPanel\" ).show();\n                    adjustWidth(800);\n                    $( \"#helpPanel\" ).position({\n                        my: \"right-1 bottom\",\n                        at: \"right-1 bottom\",\n                        of: \".main-menu\"\n                    });\n                    helpHidden=0;\n                    $('#toggleHelp').text(\"Hide help\");\n                    $('#toggleHelp').attr(\"title\", \"Hide help\");\n                }\n                var isDragged=false;\n        \n        $(function() {\n        \n        \n            $(\"#helpPanel\").resizable({\n                        handles: 'n,e,s,w',\n                        
+... (truncated for readability)
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 08 — Compare simulations (offline)
+
+Source: https://bio.praison.ai/docs/examples/small/compare-sims
+
+> Compare baseline vs perturbed trajectories with RMSE, peak time, and AUC.
+
+# Example — 08 — Compare simulations (offline)
+
+**Category:** Small (offline — no network) · **Script:** [`examples/small/08_compare_sims.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/08_compare_sims.py)
+
+Compare baseline vs perturbed trajectories with RMSE, peak time, and AUC.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/08_compare_sims.py
+```
+
+## Example code
+
+### Full script (examples/small/08_compare_sims.py)
+
+```python
+import json, praisonai_bio
+b = json.dumps({"result_preview": {"ATP": [1.0, 0.9, 0.8]}})
+v = json.dumps({"result_preview": {"ATP": [1.0, 0.85, 0.75]}})
+print(praisonai_bio.compare_simulations.run(baseline_json=b, perturbation_json=v))
+```
+
+### Minimal (examples/minimal/compare_runs.py)
+
+```python
+import json, praisonai_bio
+b = json.dumps({"result_preview": {"ATP": [1.0, 0.9, 0.8]}})
+v = json.dumps({"result_preview": {"ATP": [1.0, 0.85, 0.75]}})
+print(praisonai_bio.compare_simulations.run(baseline_json=b, perturbation_json=v))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+{
+  "baseline_keys": [
+    "ATP"
+  ],
+  "perturbation_keys": [
+    "ATP"
+  ],
+  "parameter_changed": null,
+  "metrics": {
+    "ATP": {
+      "rmse": 0.04082482904638634,
+      "peak_time_baseline": 0.0,
+      "peak_time_variant": 0.0,
+      "auc_baseline": 1.8,
+      "auc_variant": 1.725
+    }
+  },
+  "status": "compared"
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 09 — Reproducibility bundle export
+
+Source: https://bio.praison.ai/docs/examples/small/repro-export
+
+> Export SBML, metadata, COMBINE archive, commands, and SHA-256 checksums.
+
+# Example — 09 — Reproducibility bundle export
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/09_repro_export.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/09_repro_export.py)
+
+Export SBML, metadata, COMBINE archive, commands, and SHA-256 checksums.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/09_repro_export.py
+```
+
+## Example code
+
+### Full script (examples/small/09_repro_export.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.repro_export.run(model_id="BIOMD0000000206", output_dir="/tmp/glycolysis_bundle", run_id="demo"))
+```
+
+### Minimal (examples/minimal/export.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.repro_export.run(model_id="BIOMD0000000206", output_dir="/tmp/glycolysis_bundle", run_id="demo"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "bundle_dir": "/private/tmp/glycolysis_bundle",
+  "files": [
+    "BIOMD0000000206_combine.zip",
+    "README.md",
+    "checksums.sha256",
+    "combine_manifest.json",
+    "commands.sh",
+    "metadata.json",
+    "model.sbml"
+  ],
+  "session_dir": "/Users/praison/.praisonai/biomodels-runs/demo"
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 10 — SBML reaction graph
+
+Source: https://bio.praison.ai/docs/examples/small/sbml-graph
+
+> Convert **BIOMD0000000206** into a species-reaction graph (nodes and edges).
+
+# Example — 10 — SBML reaction graph
+
+**Category:** Small (direct tool, no AI) · **Script:** [`examples/small/10_sbml_graph.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/small/10_sbml_graph.py)
+
+Convert **BIOMD0000000206** into a species-reaction graph (nodes and edges).
+
+## How to run
+
+```bash
+pip install praisonai-bio
+python examples/small/10_sbml_graph.py
+```
+
+## Example code
+
+### Full script (examples/small/10_sbml_graph.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_to_graph.run(model_id="BIOMD0000000206"))
+```
+
+### Minimal (examples/minimal/graph.py)
+
+```python
+import praisonai_bio
+print(praisonai_bio.sbml_to_graph.run(model_id="BIOMD0000000206"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+**Expand full output (4,277 bytes)**
+
+```text
+{
+  "model_id": "BIOMD0000000206",
+  "graph": {
+    "nodes": [
+      {
+        "id": "s1",
+        "type": "species",
+        "label": "Glucose"
+      },
+      {
+        "id": "at",
+        "type": "species",
+        "label": "ATP"
+      },
+      {
+        "id": "s2",
+        "type": "species",
+        "label": "F16P"
+      },
+      {
+        "id": "s3",
+        "type": "species",
+        "label": "Triose_Gly3Phos_DHAP"
+      },
+      {
+        "id": "na",
+        "type": "species",
+        "label": "NAD"
+      },
+      {
+        "id": "s4",
+        "type": "species",
+        "label": "3PG"
+      },
+      {
+        "id": "s5",
+        "type": "species",
+        "label": "Pyruvate"
+      },
+      {
+        "id": "s6",
+        "type": "species",
+        "label": "Acetaldehyde"
+      },
+      {
+        "id": "s6o",
+        "type": "species",
+        "label": "extracellular acetaldehyde"
+      },
+      {
+        "id": "v1",
+        "type": "reaction",
+        "label": "v1"
+      },
+      {
+        "id": "v2",
+        "type": "reaction",
+        "label": "v2"
+      },
+      {
+        "id": "v3",
+        "type": "reaction",
+        "label": "v3"
+      },
+      {
+        "id": "v4",
+        "type": "reaction",
+        "label": "v4"
+      },
+      {
+        "id": "v5",
+        "type": "reaction",
+        "label": "v5"
+      },
+      {
+        "id": "v7",
+        "type": "reaction",
+        "label": "v7"
+      },
+      {
+        "id": "v8",
+        "type": "reaction",
+        "label": "v8"
+      },
+      {
+        "id": "v9",
+        "type": "reaction",
+        "label": "v9"
+      },
+      {
+        "id": "v10",
+        "type": "reaction",
+        "label": "v10"
+      },
+      {
+        "id": "v6",
+        "type": "reaction",
+        "label": "v6"
+      },
+      {
+        "id": "v0",
+        "type": "reaction",
+        "label": "v0"
+      },
+      {
+        "id": "compartment",
+        "type": "compartment",
+        "label": "compartment"
+      }
+    ],
+    "edges": [
+      {
+        "source": "s1",
+        "target": "v1",
+        "type": "reactant"
+      },
+      {
+        "source": "at",
+        "target": "v1",
+        "type": "reactant"
+      },
+      {
+        "source": "v1",
+        "target": "s2",
+        "type": "product"
+      },
+      {
+        "source": "s2",
+        "target": "v2",
+        "type": "reactant"
+      },
+      {
+        "source": "v2",
+        "target": "s3",
+        "type": "product"
+      },
+      {
+        "source": "s3",
+        "target": "v3",
+        "type": "reactant"
+      },
+      {
+        "source": "na",
+        "target": "v3",
+        "type": "reactant"
+      },
+      {
+        "source": "v3",
+        "target": "s4",
+        "type": "product"
+      },
+      {
+        "source": "v3",
+        "target": "at",
+        "type": "product"
+      },
+      {
+        "source": "s4",
+        "target": "v4",
+        "type": "reactant"
+      },
+      {
+        "source": "v4",
+        "target": "s5",
+        "type": "product"
+      },
+      {
+        "source": "v4",
+        "target": "at",
+        "type": "product"
+      },
+      {
+        "source": "s5",
+        "target": "v5",
+        "type": "reactant"
+      },
+      {
+        "source": "v5",
+        "target": "s6",
+        "type": "product"
+      },
+      {
+        "source": "at",
+        "target": "v7",
+        "type": "reactant"
+      },
+      {
+        "source": "s3",
+        "target": "v8",
+        "type": "reactant"
+      },
+      {
+        "source": "v8",
+        "target": "na",
+        "type": "product"
+      },
+      {
+        "source": "s6o",
+        "target": "v9",
+        "type": "reactant"
+      },
+      {
+        "source": "s6",
+        "target": "v10",
+        "type": "reactant"
+      },
+      {
+        "source": "v10",
+        "target": "s6o",
+        "type": "product"
+      },
+      {
+        "source": "s6",
+        "target": "v6",
+        "type": "reactant"
+      },
+      {
+        "source": "v6",
+        "target": "na",
+        "type": "product"
+      },
+      {
+        "source": "v0",
+        "target": "s1",
+        "type": "product"
+      }
+    ],
+    "meta": {
+      "species": 9,
+      "reactions": 11,
+      "compartments": 1,
+      "parameters": 18
+    },
+    "model_id": "Wolf2000_Glycolytic_Oscillations"
+  }
+}
+```
+
+---
+
+[← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
 # AI Agent Examples
 
 Source: https://bio.praison.ai/docs/examples/big
@@ -944,6 +2482,422 @@ export OPENAI_API_KEY=sk-...
 ---
 
 [← All examples](https://bio.praison.ai/docs/examples.md) · [Small examples](https://bio.praison.ai/docs/examples/small.md)
+
+---
+
+# 01 — Agent: find models
+
+Source: https://bio.praison.ai/docs/examples/big/find-models
+
+> Ask an AI agent with `biomodels-readonly` to find and recommend glycolysis models.
+
+# Example — 01 — Agent: find models
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/01_find_models.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/01_find_models.py)
+
+Ask an AI agent with `biomodels-readonly` to find and recommend glycolysis models.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/01_find_models.py
+```
+
+## Example code
+
+### Full script (examples/big/01_find_models.py)
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="scout", toolsets=["biomodels-readonly"], llm="gpt-4o-mini").start("Find curated yeast glycolysis models"))
+```
+
+### Minimal (examples/minimal/agent.py)
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="scout", toolsets=["biomodels-readonly"], llm="gpt-4o-mini").start("Find curated glycolysis models"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+Here are some curated models related to yeast glycolysis available in the BioModels database:
+1. **[Smallbone2013 - Yeast metabolic model with linlog rate law](https://www.biomodels.org/BIOMD0000000471)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+2. **[Smallbone2013 - Yeast metabolic model with modular rate law](https://www.biomodels.org/BIOMD0000000472)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+3. **[Smallbone2013 - Yeast metabolic model with modular rate law, merged with Pritchard 2002](https://www.biomodels.org/BIOMD0000000473)**
+   - Submission Date: February 14, 2013
+   - Submitter: Kieran Smallbone
+   - Format: SBML
+4. **[Wolf2000 - Cellular interaction on glycolytic oscillations in yeast](https://www.biomodels.org/BIOMD0000000691)**
+   - Submission Date: June 23, 2010
+   - Submitter: Camille Laibe
+   - Format: SBML
+5. **[Teusink2000_Glycolysis](https://www.biomodels.org/BIOMD0000000064)**
+   - Submission Date: August 14, 2006
+   - Submitter: Nicolas Le Nôtre
+   - Format: SBML
+These models are manually curated, which ensures a higher level of reliability and accuracy. Let me know if you need more information on any specific model!
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 02 — Agent: summarise model
+
+Source: https://bio.praison.ai/docs/examples/big/summarise-model
+
+> Agent inspects **BIOMD0000000206** and writes a plain-English summary.
+
+# Example — 02 — Agent: summarise model
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/02_summarise_model.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/02_summarise_model.py)
+
+Agent inspects **BIOMD0000000206** and writes a plain-English summary.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/02_summarise_model.py
+```
+
+## Example code
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="analyst", toolsets=["sbml_analysis"], llm="gpt-4o-mini").start("Summarise BIOMD0000000206"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+The model **BIOMD0000000206**, titled **Wolf2000_Glycolytic_Oscillations**, has the following key details:
+- **Species**: 9
+- **Reactions**: 11
+- **Compartments**: 1
+- **Parameters**: 18
+If you need further details or specific aspects of this model, let me know!
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 03 — Agent: discovery study
+
+Source: https://bio.praison.ai/docs/examples/big/discovery-study
+
+> Multi-tool discovery: search, rank, and score curated glycolysis models.
+
+# Example — 03 — Agent: discovery study
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/03_discovery_study.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/03_discovery_study.py)
+
+Multi-tool discovery: search, rank, and score curated glycolysis models.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/03_discovery_study.py
+```
+
+## Example code
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="researcher", toolsets=["sysbio-orchestrator"], llm="gpt-4o-mini").start("Best curated MAPK model for cell signalling?"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+Here are some of the best curated MAPK models for cell signalling:
+1. **[Sarma2012 - Oscillations in MAPK cascade (S2)](https://www.biomodels.org/BIOMD0000000442)**  
+   - **ID:** BIOMD0000000442  
+   - **Submitter:** Uddipan Sarma  
+   - **Submission Date:** December 19, 2011  
+2. **[Neves2008 - Role of cell shape and size in controlling intracellular signalling](https://www.biomodels.org/BIOMD0000000182)**  
+   - **ID:** BIOMD0000000182  
+   - **Submitter:** Harish Dharuri  
+   - **Submission Date:** August 14, 2008  
+3. **[Hornberg2005 - MAPK signalling](https://www.biomodels.org/BIOMD0000000667)**  
+   - **ID:** BIOMD0000000667  
+   - **Submitter:** Vijayalakshmi Chelliah  
+   - **Submission Date:** April 28, 2009  
+4. **[Pappalardo2016 - PI3K/AKT and MAPK Signaling Pathways in Melanoma Cancer](https://www.biomodels.org/BIOMD0000000666)**  
+   - **ID:** BIOMD0000000666  
+   - **Submitter:** Francesco Pappalardo  
+   - **Submission Date:** September 19, 2016  
+5. **[Shin2016 - Unveiling Hidden Dynamics of Hippo Signalling](https://www.biomodels.org/BIOMD0000000832)**  
+   - **ID:** BIOMD0000000832  
+   - **Submitter:** Johannes Meyer  
+   - **Submission Date:** September 25, 2019  
+These models are all curated and provide various perspectives on MAPK cell signalling mechanisms. You can explore them further via the provided links.
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 04 — Agent: full glycolysis demo
+
+Source: https://bio.praison.ai/docs/examples/big/glycolysis-demo
+
+> End-to-end agent study of **BIOMD0000000206** with `sysbio-core`.
+
+# Example — 04 — Agent: full glycolysis demo
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/04_glycolysis_demo.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/04_glycolysis_demo.py)
+
+End-to-end agent study of **BIOMD0000000206** with `sysbio-core`.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/04_glycolysis_demo.py
+```
+
+## Example code
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+print(Agent(name="glycolysis", toolsets=["sysbio-full"], llm="gpt-4o-mini").start("Summarise and simulate BIOMD0000000206 briefly"))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+### Summary of Model BIOMD0000000206
+- **Model ID:** BIOMD0000000206
+- **Title:** Wolf 2000 - Glycolytic Oscillations
+- **Structure:**
+  - **Species:** 9
+  - **Reactions:** 11
+  - **Compartments:** 1
+  - **Parameters:** 18
+### Simulation Outcomes (Duration: 50 units)
+The simulation results show the dynamics of several key species:
+1. **ATP Concentration:**
+   - Initial: 2.0
+   - Variations: Peaks and troughs observed with values fluctuating up to 3.0.
+   
+2. **Triose (Gly3Phos + DHAP):**
+   - Near initial concentration of 0.6, tending to stabilize around 0.5.
+3. **Acetaldehyde:**
+   - Fluctuates between 0.07 and 0.08.
+4. **NAD:**
+   - Starts at 0.6 with slight fluctuations.
+5. **Pyruvate:**
+   - Steady initial concentration around 8, showing minor perturbations.
+6. **Glucose:**
+   - Fluctuations observed from 1.0 down to roughly 0.26 at troughs.
+### Notable Trend
+- The concentrations of ATP and Pyruvate exhibit oscillatory behavior, reflecting the model's focus on glycolytic dynamics.
+This summary and simulation provide insights into the oscillatory characteristics of glycolysis as modeled in BIOMD0000000206. If you need further details or specific analyses, feel free to ask!
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 05 — Agent: perturb and compare
+
+Source: https://bio.praison.ai/docs/examples/big/perturb-compare
+
+> Simulation agent compares baseline vs parameter perturbation.
+
+# Example — 05 — Agent: perturb and compare
+
+**Category:** Big (AI agent + BASICO, needs OPENAI_API_KEY) · **Script:** [`examples/big/05_perturb_compare.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/05_perturb_compare.py)
+
+Simulation agent compares baseline vs parameter perturbation.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/05_perturb_compare.py
+```
+
+## Example code
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+
+print(
+    Agent(
+        name="perturb-analyst",
+        toolsets=["simulation"],
+        model="gpt-4o-mini",
+    ).start("Compare baseline vs perturbed simulation for BIOMD0000000206 using compare_simulations")
+)
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+To compare the baseline simulation with a perturbed simulation for the model BIOMD0000000206, I'll first run a baseline simulation to obtain the normal behavior of the model, and then I’ll perform a perturbed simulation by changing one of the model parameters. After that, I will compare the results of both simulations.
+Let's start with the baseline simulation. I'll set a duration for this simulation. How long would you like the simulation to run? A duration of 100 time units is common, but please specify if you have any preferences.
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 06 — Agent: full repro study
+
+Source: https://bio.praison.ai/docs/examples/big/full-repro-study
+
+> Agent exports a complete reproducibility bundle for **BIOMD0000000206**.
+
+# Example — 06 — Agent: full repro study
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/06_full_repro_study.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/06_full_repro_study.py)
+
+Agent exports a complete reproducibility bundle for **BIOMD0000000206**.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/06_full_repro_study.py
+```
+
+## Example code
+
+```python
+import praisonai_bio  # noqa: F401
+from praisonaiagents import Agent
+
+print(
+    Agent(
+        name="repro-publisher",
+        toolsets=["repro"],
+        model="gpt-4o-mini",
+    ).start(
+        "Export a repro bundle for BIOMD0000000206 with run_id demo-repro-study "
+        "(omit output_dir so it saves safely under ~/.praisonai/biomodels-runs/)."
+    )
+)
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+The reproducibility bundle for model **BIOMD0000000206** has been successfully exported. Here are the details:
+- **Bundle Directory:** `/Users/praison/PraisonAIBio`
+- **Files Included:**
+  - `BIOMD0000000206_combine.zip`
+  - `README.md`
+  - `checksums.sha256`
+  - `combine_manifest.json`
+  - `commands.sh`
+  - `metadata.json`
+  - `model.sbml`
+- **Session Directory:** `/Users/praison/.praisonai/biomodels-runs/demo-repro-study`
+If you need further assistance or additional tasks, feel free to ask!
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+---
+
+# 07 — Agent with presets and skills
+
+Source: https://bio.praison.ai/docs/examples/big/agent-with-configs
+
+> Use `DISCOVERY_AGENT` preset (memory, guardrails, execution) with `skills/`.
+
+# Example — 07 — Agent with presets and skills
+
+**Category:** Big (AI agent, needs OPENAI_API_KEY) · **Script:** [`examples/big/07_agent_with_configs.py`](https://github.com/MervinPraison/PraisonAIBio/blob/main/examples/big/07_agent_with_configs.py)
+
+Use `DISCOVERY_AGENT` preset (memory, guardrails, execution) with `skills/`.
+
+## How to run
+
+```bash
+pip install praisonai-bio
+export OPENAI_API_KEY=sk-...
+python examples/big/07_agent_with_configs.py
+```
+
+## Example code
+
+```python
+import praisonai_bio
+from praisonaiagents import Agent
+
+from praisonai_bio.config.presets import DISCOVERY_AGENT
+from praisonai_bio.skills.bridge import skills_config_kwargs
+
+agent = Agent(
+    model="gpt-4o-mini",
+    toolsets=["biomodels-readonly"],
+    **DISCOVERY_AGENT,
+    **skills_config_kwargs(),
+)
+print(agent.start("Search BioModels for curated glycolysis models and name one ID."))
+```
+
+## Tested output
+
+Captured live via `./scripts/capture_example_outputs.sh`.
+
+```text
+- **Model ID**: [BIOMD0000000428](https://www.biomodels.org/BIOMD0000000428)
+```
+
+---
+
+[← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
 
 ---
 
@@ -1170,7 +3124,7 @@ Details: [Tools at a glance](https://bio.praison.ai/docs/tools-at-a-glance.md) �
 
 Source: https://bio.praison.ai/docs/skills
 
-> Catalog: skills/catalog.json
+> Cursor / agent instruction packs for BioModels tasks — ClawBio-style layout, lighter than full ClawBio skills…
 
 **Cursor / agent instruction packs** for BioModels tasks — ClawBio-style layout, lighter than full [ClawBio](https://github.com/ClawBio/ClawBio) skills (no separate Python runner required; uses PraisonAI **toolsets**).
 

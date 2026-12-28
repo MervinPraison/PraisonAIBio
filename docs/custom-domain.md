@@ -64,5 +64,4 @@ curl -I https://bio.praison.ai
 
 ## Related pages
 
-- [Interactive Guide](https://bio.praison.ai/docs/interactive-guide.md)
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
+- [PraisonAI backbone](https://bio.praison.ai/docs/concepts/praisonai-backbone.md)

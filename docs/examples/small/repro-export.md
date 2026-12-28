@@ -55,3 +55,9 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ---
 
 [← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [06 — Agent: full repro study](https://bio.praison.ai/docs/examples/big/full-repro-study.md)
+- [07 — Compare two models](https://bio.praison.ai/docs/examples/small/compare-models.md)
+- [02 — Model metadata](https://bio.praison.ai/docs/examples/small/model-info.md)

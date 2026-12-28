@@ -83,4 +83,4 @@ See [Tools reference](https://bio.praison.ai/docs/tools-reference.md) for all 21
 
 - [CLI](https://bio.praison.ai/docs/cli.md)
 - [PraisonAIBio vs ClawBio](https://bio.praison.ai/docs/concepts/vs-clawbio.md)
-- [Toolsets](https://bio.praison.ai/docs/toolsets.md)
+- [PraisonAI backbone](https://bio.praison.ai/docs/concepts/praisonai-backbone.md)

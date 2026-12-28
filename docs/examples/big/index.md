@@ -37,6 +37,6 @@ export OPENAI_API_KEY=sk-...
 
 ## Related pages
 
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
-- [Examples](https://bio.praison.ai/docs/examples.md)
-- [Development](https://bio.praison.ai/docs/development.md)
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
+- [05 — Agent: perturb and compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md)
+- [01 — Agent: find models](https://bio.praison.ai/docs/examples/big/find-models.md)

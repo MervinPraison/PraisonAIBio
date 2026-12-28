@@ -56,3 +56,9 @@ These models are all curated and provide various perspectives on MAPK cell signa
 ---
 
 [← Agent examples](https://bio.praison.ai/docs/examples/big.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [06 — Agent: full repro study](https://bio.praison.ai/docs/examples/big/full-repro-study.md)
+- [04 — Agent: full glycolysis demo](https://bio.praison.ai/docs/examples/big/glycolysis-demo.md)
+- [01 — Search BioModels](https://bio.praison.ai/docs/examples/small/search.md)

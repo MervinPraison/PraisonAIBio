@@ -73,4 +73,4 @@ Always run `import praisonai_bio` first.
 
 - [Toolsets](https://bio.praison.ai/docs/toolsets.md)
 - [Tools reference](https://bio.praison.ai/docs/tools-reference.md)
-- [Model graph](https://bio.praison.ai/docs/concepts/graph.md)
+- [09 — Reproducibility bundle export](https://bio.praison.ai/docs/examples/small/repro-export.md)

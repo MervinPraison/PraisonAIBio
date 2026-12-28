@@ -50,6 +50,6 @@ Regenerate all captures: `./scripts/capture_example_outputs.sh`
 
 ## Related pages
 
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
 - [Examples](https://bio.praison.ai/docs/examples.md)
-- [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
+- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
+- [08 — Compare simulations (offline)](https://bio.praison.ai/docs/examples/small/compare-sims.md)

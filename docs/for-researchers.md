@@ -72,4 +72,4 @@ Continue to [Tools at a Glance](https://bio.praison.ai/docs/tools-at-a-glance.md
 
 - [Workflows](https://bio.praison.ai/docs/concepts/workflows.md)
 - [Interactive Guide](https://bio.praison.ai/docs/interactive-guide.md)
-- [Model graph](https://bio.praison.ai/docs/concepts/graph.md)
+- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)

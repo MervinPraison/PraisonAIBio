@@ -36,6 +36,6 @@ Used in `workflows/cookbooks/full_platform_pipeline.yaml` (Graph pillar).
 
 ## Related pages
 
+- [10 — SBML reaction graph](https://bio.praison.ai/docs/examples/small/sbml-graph.md)
 - [Tools at a glance](https://bio.praison.ai/docs/tools-at-a-glance.md)
 - [Tools reference](https://bio.praison.ai/docs/tools-reference.md)
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)

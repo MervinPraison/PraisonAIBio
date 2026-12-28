@@ -126,6 +126,6 @@ See [Workflows — Platform](https://bio.praison.ai/docs/concepts/workflows.md).
 
 ## Related pages
 
-- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
-- [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
-- [Minimal Examples (2 Lines)](https://bio.praison.ai/docs/examples/minimal.md)
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
+- [02 — Agent: summarise model](https://bio.praison.ai/docs/examples/big/summarise-model.md)
+- [01 — Agent: find models](https://bio.praison.ai/docs/examples/big/find-models.md)

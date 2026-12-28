@@ -279,3 +279,9 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ---
 
 [← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [04 — Validate SBML](https://bio.praison.ai/docs/examples/small/validate-sbml.md)
+- [07 — Compare two models](https://bio.praison.ai/docs/examples/small/compare-models.md)
+- [05 — Simulate model](https://bio.praison.ai/docs/examples/small/simulate.md)

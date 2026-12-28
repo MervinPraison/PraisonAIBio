@@ -77,6 +77,6 @@ See [Workflows](https://bio.praison.ai/docs/concepts/workflows.md).
 
 ## Related pages
 
-- [Notebooks](https://bio.praison.ai/docs/examples/notebooks.md)
 - [Minimal Examples (2 Lines)](https://bio.praison.ai/docs/examples/minimal.md)
-- [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
+- [Small Examples (No AI)](https://bio.praison.ai/docs/examples/small.md)
+- [Notebooks](https://bio.praison.ai/docs/examples/notebooks.md)

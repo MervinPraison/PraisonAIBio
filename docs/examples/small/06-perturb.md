@@ -159,3 +159,9 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ---
 
 [← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [05 — Agent: perturb and compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md)
+- [05 — Simulate model](https://bio.praison.ai/docs/examples/small/simulate.md)
+- [08 — Compare simulations (offline)](https://bio.praison.ai/docs/examples/small/compare-sims.md)

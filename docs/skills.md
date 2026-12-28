@@ -1,6 +1,6 @@
 # Skills
 
-> Catalog: skills/catalog.json
+> Cursor / agent instruction packs for BioModels tasks — ClawBio-style layout, lighter than full ClawBio skills…
 
 **Cursor / agent instruction packs** for BioModels tasks — ClawBio-style layout, lighter than full [ClawBio](https://github.com/ClawBio/ClawBio) skills (no separate Python runner required; uses PraisonAI **toolsets**).
 
@@ -195,6 +195,6 @@ agents:
 
 ## Related pages
 
+- [07 — Agent with presets and skills](https://bio.praison.ai/docs/examples/big/agent-with-configs.md)
 - [PraisonAIBio vs ClawBio](https://bio.praison.ai/docs/concepts/vs-clawbio.md)
-- [Toolsets](https://bio.praison.ai/docs/toolsets.md)
-- [MCP servers](https://bio.praison.ai/docs/concepts/mcp.md)
+- [Development](https://bio.praison.ai/docs/development.md)

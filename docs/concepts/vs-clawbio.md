@@ -14,5 +14,5 @@ PraisonAIBio complements ClawBio — v2 `mcp/clawbio-bridge/` connects genomics 
 ## Related pages
 
 - [PraisonAIBio vs Talk2BioModels](https://bio.praison.ai/docs/concepts/vs-t2b.md)
-- [Skills](https://bio.praison.ai/docs/skills.md)
 - [FAQ](https://bio.praison.ai/docs/faq.md)
+- [05 — Agent: perturb and compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md)

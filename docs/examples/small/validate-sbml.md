@@ -47,3 +47,9 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ---
 
 [← Small examples](https://bio.praison.ai/docs/examples/small.md) · [← All examples](https://bio.praison.ai/docs/examples.md)
+
+## Related pages
+
+- [07 — Compare two models](https://bio.praison.ai/docs/examples/small/compare-models.md)
+- [10 — SBML reaction graph](https://bio.praison.ai/docs/examples/small/sbml-graph.md)
+- [05 — Simulate model](https://bio.praison.ai/docs/examples/small/simulate.md)
