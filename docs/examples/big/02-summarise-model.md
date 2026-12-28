@@ -43,6 +43,6 @@ If you need further details or specific aspects of this model, let me know!
 
 ## Related pages
 
-- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
 - [06 — Agent: full repro study](https://bio.praison.ai/docs/examples/big/full-repro-study.md)
+- [03 — Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)
 - [05 — Agent: perturb and compare](https://bio.praison.ai/docs/examples/big/perturb-compare.md)

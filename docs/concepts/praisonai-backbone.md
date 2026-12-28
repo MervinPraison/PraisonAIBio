@@ -38,6 +38,6 @@ See [AGENTS.md](https://github.com/MervinPraison/PraisonAIBio/blob/main/AGENTS.m
 
 ## Related pages
 
-- [Human-in-the-loop (HITL)](https://bio.praison.ai/docs/concepts/hitl.md)
 - [Session and persistence](https://bio.praison.ai/docs/concepts/session.md)
+- [Human-in-the-loop (HITL)](https://bio.praison.ai/docs/concepts/hitl.md)
 - [MCP servers](https://bio.praison.ai/docs/concepts/mcp.md)

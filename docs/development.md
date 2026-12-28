@@ -67,4 +67,4 @@ See [AGENTS.md](https://github.com/MervinPraison/PraisonAIBio/blob/main/AGENTS.m
 
 - [AI Agent Examples](https://bio.praison.ai/docs/examples/big.md)
 - [Scientist workflow](https://bio.praison.ai/docs/concepts/scientist-workflow.md)
-- [CLI](https://bio.praison.ai/docs/cli.md)
+- [Skills](https://bio.praison.ai/docs/skills.md)

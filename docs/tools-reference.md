@@ -73,5 +73,5 @@ print(sbml_validate.run(model_id="BIOMD0000000206"))
 ## Related pages
 
 - [Tools at a glance](https://bio.praison.ai/docs/tools-at-a-glance.md)
-- [PraisonAIBio vs Talk2BioModels](https://bio.praison.ai/docs/concepts/vs-t2b.md)
 - [Model graph](https://bio.praison.ai/docs/concepts/graph.md)
+- [PraisonAIBio vs Talk2BioModels](https://bio.praison.ai/docs/concepts/vs-t2b.md)

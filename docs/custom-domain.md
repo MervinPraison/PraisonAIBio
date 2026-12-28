@@ -64,4 +64,6 @@ curl -I https://bio.praison.ai
 
 ## Related pages
 
+- [Privacy Policy](https://bio.praison.ai/docs/privacy.md)
+- [About PraisonAIBio](https://bio.praison.ai/docs/about.md)
 - [PraisonAI backbone](https://bio.praison.ai/docs/concepts/praisonai-backbone.md)

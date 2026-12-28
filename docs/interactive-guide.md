@@ -173,4 +173,4 @@ Note: `repro_export` also refuses to overwrite a git repository root directly â€
 
 - [Get Started](https://bio.praison.ai/docs/get-started.md)
 - [For Researchers](https://bio.praison.ai/docs/for-researchers.md)
-- [Interactive Studio (PraisonAIUI)](https://bio.praison.ai/docs/interactive-ui.md)
+- [03 â€” Agent: discovery study](https://bio.praison.ai/docs/examples/big/discovery-study.md)

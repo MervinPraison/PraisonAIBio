@@ -51,5 +51,5 @@ Re-run `python scripts/validate_repo.py` after any structural change.
 
 ## Related pages
 
-- [Development](https://bio.praison.ai/docs/development.md)
 - [02 — Agent: summarise model](https://bio.praison.ai/docs/examples/big/summarise-model.md)
+- [Development](https://bio.praison.ai/docs/development.md)

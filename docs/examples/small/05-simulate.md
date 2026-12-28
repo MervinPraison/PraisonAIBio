@@ -297,5 +297,5 @@ Captured live via `./scripts/capture_example_outputs.sh`.
 ## Related pages
 
 - [07 — Compare two models](https://bio.praison.ai/docs/examples/small/compare-models.md)
-- [02 — Model metadata](https://bio.praison.ai/docs/examples/small/model-info.md)
 - [06 — Parameter perturbation](https://bio.praison.ai/docs/examples/small/perturb.md)
+- [02 — Model metadata](https://bio.praison.ai/docs/examples/small/model-info.md)

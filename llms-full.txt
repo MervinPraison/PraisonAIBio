@@ -4105,3 +4105,73 @@ curl -I https://bio.praison.ai
 | Certificate pending | Disable/re-enable Enforce HTTPS after DNS is green |
 | Wrong content / old Jekyll theme | Pages source must be **`gh-pages` / (root)**, not `main`. Rebuild: `gh api --method POST repos/MervinPraison/PraisonAIBio/pages/builds` |
 | Design not updating after push | Confirm `docs` workflow succeeded and `gh-pages` has PraisonAIUI output (`aiui-manifest.json` present) |
+
+---
+
+# About PraisonAIBio
+
+Source: https://bio.praison.ai/docs/about
+
+> Learn about PraisonAIBio (bio.praison.ai), maintained by PraisonAI and Mervin Praison.
+
+**PraisonAIBio** (`https://bio.praison.ai`) is an open-source AI agent toolkit and interactive studio for systems biology — supporting BioModels.org discovery, SBML validation and graph inspection, BASICO simulation, and reproducible research exports. Created and maintained by **PraisonAI** and **Mervin Praison**, it is part of the broader open-source PraisonAI ecosystem designed for developers, researchers, and AI builders.
+
+## Core Capabilities
+
+- **BioModels Discovery & Trust Scoring**: Search curated systems-biology models, inspect metadata, and evaluate model reproducibility.
+- **SBML Analysis & BASICO Simulation**: Validate SBML files, run deterministic and stochastic simulations, and compare perturbation scenarios.
+- **Interactive Studio & Direct Tools**: Use deterministic Python tools directly or orchestrate multi-agent scientific workflows via CLI, MCP, or browser UI.
+- **Reproducible Research Bundles**: Export versioned simulation traces, model graphs, and experiment configs for lab verification.
+
+## Open Source & Ecosystem
+
+PraisonAIBio is developed in the open on [GitHub](https://github.com/MervinPraison/PraisonAIBio). Packages are distributed via [PyPI (praisonai-bio)](https://pypi.org/project/praisonai-bio/), and companion tools, agent frameworks, and UI components live across the [PraisonAI](https://praison.ai) and [PraisonAIUI](https://ui.praison.ai) documentation hubs.
+
+---
+
+# Contact PraisonAIBio
+
+Source: https://bio.praison.ai/docs/contact
+
+> How to reach the PraisonAIBio maintainers for bug reports, security disclosures, documentation fixes, and community support.
+
+**PraisonAIBio** is maintained by the **PraisonAI** team. Use the channels below so your bug report, feature request, or inquiry reaches the right place promptly.
+
+## Bug Reports & Feature Requests
+
+- **GitHub Issues**: [MervinPraison/PraisonAIBio/issues](https://github.com/MervinPraison/PraisonAIBio/issues) — the fastest way to report bugs, propose enhancements, or suggest documentation improvements for `bio.praison.ai`.
+- **Source Repository & Contributions**: Explore the source code or open pull requests at [https://github.com/MervinPraison/PraisonAIBio](https://github.com/MervinPraison/PraisonAIBio).
+
+## Direct Email & Maintainer Channels
+
+- **General & Licensing Inquiries**: [contact@praison.com](mailto:contact@praison.com)
+- **Security Vulnerabilities**: Report privately via GitHub Security Advisories at [MervinPraison/PraisonAIBio/security](https://github.com/MervinPraison/PraisonAIBio/security) or email [contact@praison.com](mailto:contact@praison.com) with `[SECURITY]` in the subject line. Please do not open public issues for unpatched security flaws.
+- **Community Updates**: Follow [@MervinPraison on X](https://x.com/MervinPraison) and [@MervinPraison on YouTube](https://youtube.com/@MervinPraison) for release announcements and tutorials.
+- **PraisonAI Ecosystem**: Visit [praison.ai](https://praison.ai) and [docs.praison.ai](https://docs.praison.ai) for documentation across the wider PraisonAI platform.
+
+---
+
+# Privacy Policy
+
+Source: https://bio.praison.ai/docs/privacy
+
+> Privacy policy for the PraisonAIBio documentation site (bio.praison.ai) and open-source software.
+
+*Last updated: December 2026*
+
+This privacy policy explains how the **PraisonAIBio** documentation website (`https://bio.praison.ai`) and related open-source software handle data.
+
+## 1. Static Documentation Website (`bio.praison.ai`)
+
+- **No Tracking Cookies**: `bio.praison.ai` is a static documentation site generated with [PraisonAIUI](https://ui.praison.ai). It does not set advertising cookies, cross-site trackers, or third-party behavioral analytics cookies.
+- **Local Browser Preferences**: Display settings such as light or dark theme mode are stored locally in your browser's `localStorage` so your preference persists between visits. This data stays on your device.
+- **Infrastructure Logs**: Static assets are delivered via GitHub Pages and Cloudflare. Those providers may process standard HTTP connection metadata (such as IP address, user agent, and requested path) strictly to deliver content reliably and mitigate abuse under their respective privacy policies.
+- **External Links**: Following links to GitHub Issues, PyPI, npm, or WordPress.org takes you to third-party platforms governed by their own privacy policies.
+
+## 2. Software & Local Execution
+
+PraisonAIBio runs in your own environment without background telemetry or phone-home analytics by default. Any external API keys, models, or remote hosts you configure are contacted only according to your explicit settings.
+
+## 3. Contact
+
+Questions about privacy or data handling for PraisonAIBio can be emailed to [contact@praison.com](mailto:contact@praison.com) or raised via [https://github.com/MervinPraison/PraisonAIBio](https://github.com/MervinPraison/PraisonAIBio).
